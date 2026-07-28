@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ICONS — Refo Games</title>
+<style>
+  :root{
+    --bg-deep:#0a0a1f;
+    --bg-mid:#160b2e;
+    --bg-nebula:#2a1050;
+    --accent:#8b7cff;
+    --accent2:#39d3f0;
+    --gold:#ffcb57;
+    --text:#eae6ff;
+    --text-dim:#a79fd6;
+    --card:#171233;
+    --card-line:#332a5c;
+    --danger:#ff5d7a;
+    --good:#4be3a3;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(ellipse 90% 60% at 20% -10%, rgba(139,124,255,.35), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 90% 10%, rgba(57,211,240,.18), transparent 60%),
+      radial-gradient(ellipse 80% 60% at 50% 120%, rgba(255,203,87,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg-deep), var(--bg-mid) 55%, var(--bg-nebula));
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  #stars{position:fixed; inset:0; pointer-events:none; z-index:0;}
+  .star-dot{position:absolute; background:#fff; border-radius:50%; opacity:.5; animation:twinkle 3.5s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.85;}}
+
+  .screen{position:relative; z-index:1; min-height:100vh; display:none; flex-direction:column; align-items:center; padding:24px 18px 40px;}
+  .screen.active{display:flex;}
+
+  /* ---------- HOME ---------- */
+  #screen-home{padding:16px 14px 100px; justify-content:flex-start;}
+
+  /* -- top HUD: player card + currency + daily gift -- */
+  .hud-row{width:100%; max-width:480px; display:flex; align-items:stretch; gap:10px;}
+  .hud-player{
+    flex:1 1 auto; max-width:180px; display:flex; align-items:center; gap:10px; min-width:0;
+    background:linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+    border:1px solid var(--card-line); border-radius:16px; padding:8px 12px;
+    backdrop-filter:blur(8px); box-shadow:0 6px 18px rgba(0,0,0,.25);
+  }
+  .hud-avatar{
+    flex-shrink:0; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 35% 30%, rgba(139,124,255,.5), rgba(20,10,40,.9));
+    border:2px solid var(--gold); box-shadow:0 0 14px rgba(255,203,87,.45), inset 0 0 8px rgba(139,124,255,.5);
+    cursor:pointer; transition:transform .12s ease;
+  }
+  .hud-avatar:active{transform:scale(.9);}
+  .hud-avatar .hud-avatar-icon{font-size:21px; filter:drop-shadow(0 0 6px rgba(139,124,255,.7));}
+  .hud-player-info{min-width:0; flex:1;}
+  .hud-player-lvl{font-size:12px; font-weight:800; letter-spacing:.6px; color:var(--text);}
+  .hud-xp-track{
+    margin-top:6px; width:100%; height:6px; border-radius:6px; background:rgba(255,255,255,.08);
+    overflow:hidden; box-shadow:inset 0 1px 2px rgba(0,0,0,.4);
+  }
+  .hud-xp-fill{
+    height:100%; border-radius:6px; background:linear-gradient(90deg, var(--accent2), var(--accent));
+    box-shadow:0 0 8px rgba(139,124,255,.6); transition:width .6s ease;
+  }
+  .hud-badge{
+    position:absolute; top:-5px; right:-5px; width:16px; height:16px; border-radius:50%;
+    background:var(--danger); border:2px solid var(--bg-deep); box-shadow:0 0 6px rgba(255,93,122,.7);
+  }
+  .hud-coin{
+    flex:1; flex-shrink:0; border-radius:14px; position:relative; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    background:linear-gradient(160deg, rgba(255,203,87,.16), rgba(255,255,255,.02));
+    border:1px solid rgba(255,203,87,.4); box-shadow:0 4px 14px rgba(0,0,0,.22);
+    transition:transform .12s ease; padding:0 12px;
+  }
+  .hud-coin:active{transform:scale(.92);}
+  .hud-coin .coin-num{font-size:12.5px; font-weight:800; color:#ffe6a8; letter-spacing:.2px; font-variant-numeric:tabular-nums;}
+  .hud-coin.coin-bump{animation:coin-bump-anim .5s cubic-bezier(.34,1.56,.64,1);}
+  @keyframes coin-bump-anim{
+    0%{ transform:scale(1); }
+    35%{ transform:scale(1.18); box-shadow:0 4px 14px rgba(0,0,0,.22), 0 0 20px rgba(255,203,87,.65); }
+    100%{ transform:scale(1); }
+  }
+
+  /* -- lucky star currency (şans yıldızı), stacked with the coin badge -- */
+  .hud-side{display:flex; flex-direction:column; gap:7px; flex:1 1 150px; min-width:130px;}
+  .hud-star{
+    flex:1; border-radius:14px; position:relative; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    background:linear-gradient(160deg, rgba(139,124,255,.18), rgba(255,255,255,.02));
+    border:1px solid rgba(139,124,255,.45); box-shadow:0 4px 14px rgba(0,0,0,.22);
+    transition:transform .12s ease; padding:0 16px;
+  }
+  .hud-star:active{transform:scale(.92);}
+  .hud-star .star-ic{font-size:16px; filter:drop-shadow(0 0 5px rgba(139,124,255,.8));}
+  .hud-star .star-num{font-size:13.5px; font-weight:800; color:#e2ddff; letter-spacing:.2px; font-variant-numeric:tabular-nums;}
+  .hud-star.star-bump{animation:star-bump-anim .5s cubic-bezier(.34,1.56,.64,1);}
+  @keyframes star-bump-anim{
+    0%{ transform:scale(1); }
+    35%{ transform:scale(1.18); box-shadow:0 4px 14px rgba(0,0,0,.22), 0 0 20px rgba(139,124,255,.7); }
+    100%{ transform:scale(1); }
+  }
+
+  /* -- modern coin token (used in HUD, store balance, win screen, buy buttons) -- */
+  .coin-dot{
+    display:inline-block; flex-shrink:0; border-radius:50%; position:relative; overflow:hidden;
+    background:
+      radial-gradient(circle at 32% 26%, #fff9e0 0%, #ffe28a 22%, #ffc94d 48%, #e08f1c 78%, #a8620f 100%);
+    box-shadow:0 2px 5px rgba(0,0,0,.4), inset 0 1px 2px rgba(255,255,255,.9), inset 0 -3px 4px rgba(110,60,5,.55);
+  }
+  .coin-dot::before{
+    content:""; position:absolute; inset:16%; border-radius:50%;
+    border:1px solid rgba(255,255,255,.45);
+    box-shadow:inset 0 0 4px rgba(120,60,5,.35);
+  }
+  .coin-dot::after{
+    content:""; position:absolute; top:-45%; left:-75%; width:55%; height:190%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,.95), transparent);
+    animation:coin-shine-sweep 3.1s ease-in-out infinite;
+    will-change:transform;
+  }
+  @keyframes coin-shine-sweep{
+    0%{ transform:translateX(0%) rotate(22deg); }
+    55%{ transform:translateX(373%) rotate(22deg); }
+    100%{ transform:translateX(373%) rotate(22deg); }
+  }
+  .coin-dot.lg{width:24px; height:24px;}
+  .coin-dot.md{width:18px; height:18px;}
+  .coin-dot.sm{width:13px; height:13px;}
+
+  .currency-row{width:100%; max-width:480px; display:flex; gap:10px; margin-top:10px;}
+  .currency-pill{
+    flex:1; display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:13px;
+    background:rgba(255,255,255,.05); border:1px solid var(--card-line);
+    backdrop-filter:blur(6px);
+  }
+  .currency-pill .cur-ic{font-size:16px; flex-shrink:0;}
+  .currency-pill .cur-num{font-size:14px; font-weight:800; color:var(--text); flex:1; min-width:0;}
+  .currency-pill .cur-lbl{font-size:8.5px; color:var(--text-dim); font-weight:700; letter-spacing:.3px; margin-top:1px;}
+  .currency-pill-gift{
+    cursor:pointer; position:relative;
+    background:linear-gradient(160deg, rgba(255,203,87,.18), rgba(255,255,255,.02));
+    border-color:rgba(255,203,87,.5); transition:transform .12s ease;
+  }
+  .currency-pill-gift:active{transform:scale(.95);}
+  .currency-pill-gift .cur-num{color:#ffe6a8;}
+  .currency-pill-gift .cur-ic{display:inline-block;}
+  .currency-pill-gift.gift-ready .cur-ic{animation:gift-shake 1.6s ease-in-out infinite;}
+  @keyframes gift-shake{
+    0%,100%{ transform:rotate(0deg) translateY(0); }
+    8%{ transform:rotate(-14deg) translateY(-1px); }
+    16%{ transform:rotate(11deg); }
+    24%{ transform:rotate(-9deg); }
+    32%{ transform:rotate(7deg); }
+    40%{ transform:rotate(-4deg); }
+    48%{ transform:rotate(0deg) translateY(-2px); }
+    60%,100%{ transform:rotate(0deg) translateY(0); }
+  }
+
+  /* -- wordmark -- */
+  .wordmark{margin-top:18px; text-align:center;}
+  /* -- ICONS wordmark: each letter styled as its own colorful app-icon tile -- */
+  .icons-logo{
+    display:inline-flex; gap:clamp(5px,1.8vw,9px); justify-content:center; align-items:center;
+    padding:4px;
+  }
+  .logo-tile{
+    position:relative; width:clamp(38px,10.5vw,54px); height:clamp(38px,10.5vw,54px);
+    border-radius:29%; display:flex; align-items:center; justify-content:center;
+    font-size:clamp(18px,5.4vw,27px); font-weight:900; color:#fff; overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.4), inset 0 -4px 7px rgba(0,0,0,.25);
+    animation:tile-float 3.6s ease-in-out infinite;
+  }
+  .logo-tile::after{
+    content:""; position:absolute; top:-55%; left:-80%; width:55%; height:220%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
+    animation:tile-shine 4.5s ease-in-out infinite; will-change:transform;
+  }
+  .logo-tile.t1{ background:linear-gradient(155deg, #ffb08a, var(--danger)); animation-delay:0s; }
+  .logo-tile.t2{ background:linear-gradient(155deg, #ffe07a, var(--gold)); animation-delay:.12s; }
+  .logo-tile.t3{ background:linear-gradient(155deg, #9df3ff, var(--accent2)); animation-delay:.24s; }
+  .logo-tile.t4{ background:linear-gradient(155deg, #c3b6ff, var(--accent)); animation-delay:.36s; }
+  .logo-tile.t5{ background:linear-gradient(155deg, #8ff7d4, var(--good)); animation-delay:.48s; }
+  .logo-tile.t1::after{animation-delay:0s;}
+  .logo-tile.t2::after{animation-delay:.6s;}
+  .logo-tile.t3::after{animation-delay:1.2s;}
+  .logo-tile.t4::after{animation-delay:1.8s;}
+  .logo-tile.t5::after{animation-delay:2.4s;}
+  @keyframes tile-float{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-8px) rotate(-3deg); }
+  }
+  @keyframes tile-shine{
+    0%,40%{ transform:translateX(0%) rotate(22deg); }
+    70%{ transform:translateX(382%) rotate(22deg); }
+    100%{ transform:translateX(382%) rotate(22deg); }
+  }
+  .wordmark .sub{font-size:10.5px; letter-spacing:5px; color:var(--text-dim); margin-top:14px; font-weight:600;}
+  .wordmark .sub::before, .wordmark .sub::after{content:"◆"; color:var(--gold); font-size:7px; vertical-align:middle; margin:0 8px; opacity:.8;}
+
+  /* -- play button -- */
+  .home-actions{width:100%; max-width:340px; margin-top:30px; display:flex; flex-direction:column; gap:12px;}
+  .btn{
+    position:relative; overflow:hidden;
+    border:none; border-radius:16px; padding:17px 20px; font-size:16px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease; letter-spacing:.5px;
+  }
+  .btn:active{transform:scale(.96);}
+  .btn-primary{
+    background:linear-gradient(135deg, var(--accent2), var(--accent));
+    color:#0a0a1f; box-shadow:0 8px 24px rgba(139,124,255,.35);
+  }
+  .btn-play-hex{
+    padding:20px 20px; font-size:21px; font-weight:800; letter-spacing:2px;
+    color:var(--gold); background:linear-gradient(160deg, rgba(139,124,255,.25), rgba(30,15,55,.85));
+    border:1.5px solid rgba(255,203,87,.55);
+    box-shadow:0 0 0 1px rgba(139,124,255,.25) inset, 0 10px 30px rgba(139,124,255,.35), 0 0 24px rgba(255,203,87,.2);
+    clip-path:polygon(4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%, 0 50%);
+  }
+  .btn-play-hex .play-arrow{
+    width:0; height:0; border-top:9px solid transparent; border-bottom:9px solid transparent;
+    border-left:14px solid var(--gold); filter:drop-shadow(0 0 6px rgba(255,203,87,.6));
+  }
+  .btn-secondary{
+    background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--card-line);
+  }
+  .btn-ghost{background:transparent; color:var(--text-dim); border:1px solid transparent; font-weight:600; font-size:14px;}
+  .btn-danger{
+    background:linear-gradient(135deg, #ff5d7a, #d63a5a); color:#fff;
+    box-shadow:0 8px 24px rgba(255,93,122,.35);
+  }
+  .btn-share{
+    background:linear-gradient(135deg, #2fd66e, #128c7e); color:#fff;
+    box-shadow:0 8px 24px rgba(47,214,110,.35);
+  }
+  .share-ic{
+    position:relative; display:inline-block; width:15px; height:13px; flex-shrink:0;
+    background:#fff; border-radius:7px 7px 7px 2px;
+  }
+  .share-ic::after{
+    content:""; position:absolute; left:3px; bottom:-4px; width:0; height:0;
+    border-top:5px solid #fff; border-right:5px solid transparent;
+  }
+  .share-ic::before{
+    content:""; position:absolute; top:3.5px; left:2.5px; width:10px; height:2px;
+    border-radius:1px; box-shadow:0 3.5px 0 rgba(18,140,126,.55); background:rgba(18,140,126,.55);
+  }
+
+  .home-actions .btn-sub{font-size:12px; font-weight:500; opacity:.75; margin-left:4px;}
+
+  /* -- level progress card (opens level select) -- */
+  .home-level-card{
+    width:100%; max-width:400px; margin-top:16px; padding:14px 16px; border-radius:16px; cursor:pointer;
+    background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+    border:1px solid var(--card-line); backdrop-filter:blur(6px);
+    transition:transform .12s ease, border-color .2s ease;
+  }
+  .home-level-card:active{transform:scale(.97);}
+  .home-level-top{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:9px;}
+  .home-level-top .hl-title{font-size:13px; font-weight:800; letter-spacing:1px; color:var(--text);}
+  .home-level-top .hl-pct{font-size:13px; font-weight:800; color:var(--gold);}
+  .home-level-dots{display:flex; gap:4px; width:100%;}
+  .home-level-dots .dot{flex:1; height:7px; border-radius:4px; background:rgba(255,255,255,.09);}
+  .home-level-dots .dot.filled{background:linear-gradient(90deg, var(--accent2), var(--accent)); box-shadow:0 0 6px rgba(139,124,255,.6);}
+  .home-level-next{font-size:11px; color:var(--text-dim); margin-top:9px; text-align:center; font-weight:600;}
+  .home-level-next .diamond{color:var(--gold); margin:0 5px;}
+
+  .howto-card{
+    width:100%; max-width:400px; margin-top:12px; padding:13px 16px; border-radius:14px; cursor:pointer;
+    display:flex; align-items:center; gap:12px;
+    background:linear-gradient(160deg, rgba(139,124,255,.12), rgba(255,255,255,.02));
+    border:1px solid rgba(139,124,255,.3);
+    transition:transform .12s ease, border-color .2s ease, background .2s ease;
+  }
+  .howto-card:active{transform:scale(.97); background:linear-gradient(160deg, rgba(139,124,255,.2), rgba(255,255,255,.02));}
+  .howto-ic{
+    flex-shrink:0; width:34px; height:34px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+    font-size:16px; background:linear-gradient(155deg, var(--accent2), var(--accent));
+    box-shadow:0 4px 12px rgba(139,124,255,.45), inset 0 1px 1px rgba(255,255,255,.35);
+  }
+  .howto-text{flex:1; font-size:13.5px; font-weight:700; color:var(--text); letter-spacing:.3px;}
+  .howto-arrow{flex-shrink:0; font-size:19px; color:var(--text-dim); font-weight:700;}
+
+  .stats-detail-card{
+    width:100%; max-width:400px; margin-top:12px; margin-bottom:14px; padding:2px 16px 4px; border-radius:14px;
+    background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    border:1px solid var(--card-line);
+  }
+  .stats-detail-title{
+    font-size:10.5px; font-weight:800; letter-spacing:1.3px; color:var(--text-dim);
+    padding:13px 0 9px;
+  }
+  .stats-detail-row{
+    display:flex; align-items:center; gap:12px; padding:11px 0;
+    border-top:1px solid rgba(255,255,255,.06);
+  }
+  .stats-detail-row .sd-ic{
+    flex-shrink:0; width:32px; height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:15px; background:rgba(255,255,255,.06); box-shadow:inset 0 1px 1px rgba(255,255,255,.1);
+  }
+  .stats-detail-row .sd-info{flex:1; min-width:0;}
+  .stats-detail-row .sd-lbl{font-size:12.5px; font-weight:700; color:var(--text);}
+  .stats-detail-row .sd-sub{font-size:10.5px; color:var(--text-dim); font-weight:600; margin-top:1px;}
+  .stats-detail-row .sd-val{flex-shrink:0; font-size:14.5px; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums;}
+  .sd-ic-avg{align-items:flex-end !important; justify-content:center; gap:3.5px; padding-bottom:6px;}
+  .sd-ic-avg .avg-bar{width:4.5px; border-radius:2px; background:linear-gradient(180deg, var(--accent2), var(--accent)); box-shadow:0 0 5px rgba(139,124,255,.5);}
+  .sd-ic-avg .b1{height:8px;}
+  .sd-ic-avg .b2{height:15px;}
+  .sd-ic-avg .b3{height:11px;}
+
+  /* -- bottom nav dock -- */
+  .bottom-dock{
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    display:flex; justify-content:center; gap:10px;
+    padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(0deg, rgba(10,7,26,.95) 60%, rgba(10,7,26,.55) 85%, transparent);
+    backdrop-filter:blur(10px);
+  }
+  .dock-btn{
+    position:relative; flex:1; max-width:110px; display:flex; flex-direction:column; align-items:center; gap:4px;
+    padding:9px 4px 8px; border-radius:14px; cursor:pointer; border:1px solid transparent;
+    background:rgba(255,255,255,.03); transition:transform .12s ease, background .2s ease, border-color .2s ease;
+  }
+  .dock-btn:active{transform:scale(.92);}
+  .dock-btn.active{background:rgba(139,124,255,.14); border-color:rgba(139,124,255,.4);}
+  .dock-btn .dock-ic{
+    width:34px; height:34px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:17px;
+    background:linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.12);
+  }
+  .dock-btn .dock-lbl{font-size:9.5px; font-weight:700; letter-spacing:.3px; color:var(--text-dim);}
+  .dock-btn.active .dock-lbl{color:var(--text);}
+  .levels-ic{
+    display:inline-grid; grid-template-columns:repeat(2,8px); grid-template-rows:repeat(2,8px); gap:2.5px;
+    vertical-align:middle; margin-right:6px; margin-bottom:3px;
+  }
+  .levels-ic span{border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.3);}
+  .levels-ic span:nth-child(1){background:linear-gradient(155deg, #ffb08a, var(--danger));}
+  .levels-ic span:nth-child(2){background:linear-gradient(155deg, #ffe07a, var(--gold));}
+  .levels-ic span:nth-child(3){background:linear-gradient(155deg, #9df3ff, var(--accent2));}
+  .levels-ic span:nth-child(4){background:linear-gradient(155deg, #c3b6ff, var(--accent));}
+  .dock-ic-levels{
+    display:inline-grid; grid-template-columns:repeat(2,7px); grid-template-rows:repeat(2,7px); gap:2.5px;
+  }
+  .dock-ic-levels span{border-radius:2.5px; box-shadow:0 1px 3px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.3);}
+  .dock-ic-levels span:nth-child(1){background:linear-gradient(155deg, #ffb08a, var(--danger));}
+  .dock-ic-levels span:nth-child(2){background:linear-gradient(155deg, #ffe07a, var(--gold));}
+  .dock-ic-levels span:nth-child(3){background:linear-gradient(155deg, #9df3ff, var(--accent2));}
+  .dock-ic-levels span:nth-child(4){background:linear-gradient(155deg, #c3b6ff, var(--accent));}
+  .dock-badge{
+    position:absolute; top:4px; right:14px; width:14px; height:14px; border-radius:50%;
+    background:var(--danger); border:2px solid var(--bg-deep); box-shadow:0 0 6px rgba(255,93,122,.7);
+  }
+
+  .store-balances-row{width:100%; max-width:480px; display:flex; gap:10px; margin-bottom:16px;}
+  .store-balance{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:10px 12px; border-radius:14px;
+    background:linear-gradient(160deg, rgba(255,203,87,.14), rgba(255,255,255,.02));
+    border:1px solid rgba(255,203,87,.4); box-shadow:0 6px 18px rgba(0,0,0,.2);
+  }
+  .store-balance.store-balance-star{
+    background:linear-gradient(160deg, rgba(139,124,255,.16), rgba(255,255,255,.02));
+    border:1px solid rgba(139,124,255,.45);
+  }
+  .store-balance.store-balance-star .store-balance-num{color:#e2ddff;}
+  .store-balance .store-balance-num{font-size:16px; font-weight:800; color:#ffe6a8;}
+  .store-balance .store-balance-lbl{font-size:9.5px; font-weight:700; letter-spacing:.4px; color:var(--text-dim); margin-left:2px;}
+  .store-section-title{
+    width:100%; max-width:480px; font-size:11.5px; font-weight:800; letter-spacing:.5px;
+    color:var(--text-dim); margin:2px 0 10px; text-transform:uppercase;
+  }
+  .store-hint-card{
+    width:100%; max-width:480px; display:flex; align-items:center; gap:14px; padding:16px;
+    border-radius:16px; margin-bottom:24px;
+    background:linear-gradient(160deg, rgba(139,124,255,.14), rgba(255,255,255,.02));
+    border:1px solid rgba(139,124,255,.45); box-shadow:0 6px 18px rgba(0,0,0,.2);
+  }
+  .store-hint-icon{font-size:32px; flex-shrink:0; filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));}
+  .store-hint-info{flex:1; min-width:0;}
+  .store-hint-title{font-size:13.5px; font-weight:800; color:var(--text);}
+  .store-hint-desc{font-size:11px; color:var(--text-dim); margin-top:2px; line-height:1.4;}
+  .store-hint-owned{font-size:10.5px; color:#c9bfff; margin-top:5px; font-weight:700;}
+  .store-hint-buy{
+    flex-shrink:0; border:none; border-radius:12px; padding:10px 13px; font-size:12px; font-weight:800;
+    cursor:pointer; display:flex; align-items:center; gap:5px; transition:transform .12s ease;
+    background:linear-gradient(135deg, var(--accent2), var(--accent)); color:#0a0a1f;
+  }
+  .store-hint-buy:disabled{opacity:.4; cursor:default;}
+  .store-hint-buy:active{transform:scale(.92);}
+  .store-grid{
+    width:100%; max-width:480px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+    padding-bottom:20px;
+  }
+  .store-item{
+    position:relative; overflow:hidden; border-radius:16px; padding:14px 8px 12px;
+    display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center;
+    background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+    border:1px solid var(--card-line); transition:transform .12s ease, border-color .2s ease;
+  }
+  .store-item.rarity-common{border-color:rgba(255,255,255,.12);}
+  .store-item.rarity-rare{border-color:rgba(90,170,255,.5); box-shadow:0 0 12px rgba(90,170,255,.15);}
+  .store-item.rarity-epic{border-color:rgba(190,110,255,.55); box-shadow:0 0 14px rgba(190,110,255,.2);}
+  .store-item.rarity-legendary{border-color:rgba(255,203,87,.6); box-shadow:0 0 16px rgba(255,203,87,.28);}
+  .store-item-rarity-dot{position:absolute; top:7px; left:7px; width:7px; height:7px; border-radius:50%;}
+  .rarity-common .store-item-rarity-dot{background:#b9c2d0;}
+  .rarity-rare .store-item-rarity-dot{background:#5aaaff; box-shadow:0 0 6px #5aaaff;}
+  .rarity-epic .store-item-rarity-dot{background:#be6eff; box-shadow:0 0 6px #be6eff;}
+  .rarity-legendary .store-item-rarity-dot{background:var(--gold); box-shadow:0 0 7px var(--gold);}
+  .store-item.equipped{border-color:rgba(255,203,87,.6); box-shadow:0 0 0 1px rgba(255,203,87,.3) inset, 0 0 16px rgba(255,203,87,.25);}
+  .store-item.locked .store-item-icon{filter:grayscale(.55) brightness(.7);}
+  .store-item-icon{font-size:30px; line-height:1; filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));}
+  .store-item-name{font-size:11px; font-weight:700; color:var(--text); letter-spacing:.2px;}
+  .store-item-lock{position:absolute; top:6px; right:8px; font-size:12px; opacity:.75;}
+  .store-item-tag{
+    font-size:9.5px; font-weight:800; letter-spacing:.5px; color:#ffe6a8;
+    background:rgba(255,203,87,.18); border:1px solid rgba(255,203,87,.4);
+    border-radius:8px; padding:3px 8px;
+  }
+  .store-item-btn{
+    border:none; border-radius:10px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer;
+    display:flex; align-items:center; gap:4px; transition:transform .12s ease;
+  }
+  .store-item-btn:active{transform:scale(.92);}
+  .store-btn-equip{background:rgba(255,255,255,.08); color:var(--text); border:1px solid var(--card-line);}
+  .store-btn-buy{background:linear-gradient(135deg, var(--gold), #ff9d57); color:#231400;}
+  .store-btn-buy:disabled{opacity:.4; cursor:default;}
+  .store-btn-buy{display:flex; align-items:center; gap:4px;}
+
+  .settings-card{
+    width:100%; max-width:480px; background:linear-gradient(160deg, rgba(255,93,122,.08), rgba(255,255,255,.02));
+    border:1px solid rgba(255,93,122,.3); border-radius:16px; padding:18px; margin-bottom:16px;
+  }
+  .settings-card.music-card{
+    background:linear-gradient(160deg, rgba(139,124,255,.1), rgba(255,255,255,.02));
+    border:1px solid rgba(139,124,255,.35);
+  }
+  .settings-card.music-card .settings-card-title{color:var(--accent2);}
+  .music-options{display:flex; flex-direction:column; gap:8px;}
+  .music-option{
+    display:flex; align-items:center; gap:10px; width:100%; padding:12px 14px; border-radius:12px;
+    background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.1); cursor:pointer;
+    font-family:inherit; text-align:left; transition:background .15s, border-color .15s;
+  }
+  .music-option:active{transform:scale(.98);}
+  .music-option.active{
+    background:linear-gradient(160deg, rgba(139,124,255,.22), rgba(57,211,240,.08));
+    border-color:rgba(139,124,255,.6);
+    box-shadow:0 0 0 1px rgba(139,124,255,.25) inset;
+  }
+  .music-opt-icon{font-size:20px; width:26px; text-align:center; flex-shrink:0;}
+  .music-opt-label{flex:1; font-size:13px; font-weight:700; color:var(--text);}
+  .music-opt-check{font-size:14px; font-weight:800; color:var(--accent2); opacity:0; transform:scale(.6); transition:opacity .15s, transform .15s;}
+  .music-option.active .music-opt-check{opacity:1; transform:scale(1);}
+  .settings-card-title{font-size:13px; font-weight:800; letter-spacing:1px; color:#ff8fa3; margin-bottom:8px; text-transform:uppercase;}
+  .settings-card-desc{font-size:13px; line-height:1.55; color:var(--text-dim); margin-bottom:16px;}
+
+  /* ---------- ACHIEVEMENTS PROGRESS BAR ---------- */
+  .achv-progress-card{
+    width:100%; max-width:480px; margin-bottom:16px; padding:16px 18px; border-radius:16px;
+    background:linear-gradient(160deg, rgba(255,203,87,.1), rgba(255,255,255,.02));
+    border:1px solid rgba(255,203,87,.32);
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .achv-progress-top{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px;}
+  .achv-progress-pct{
+    font-size:26px; font-weight:800;
+    background:linear-gradient(135deg, #ffe6a8, var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .achv-progress-count{font-size:11.5px; color:var(--text-dim); font-weight:700; letter-spacing:.3px;}
+  .achv-progress-track{
+    width:100%; height:11px; border-radius:8px; background:rgba(255,255,255,.07);
+    overflow:hidden; position:relative; box-shadow:inset 0 1px 3px rgba(0,0,0,.35);
+  }
+  .achv-progress-fill{
+    height:100%; border-radius:8px; width:0%; position:relative; overflow:hidden;
+    background:linear-gradient(90deg, #ffcb57, #ff9d57);
+    box-shadow:0 0 14px rgba(255,203,87,.55);
+    transition:width .7s cubic-bezier(.4,0,.2,1);
+  }
+  .achv-progress-fill::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+    animation:achv-shine 2.6s ease-in-out infinite;
+  }
+  @keyframes achv-shine{
+    0%{ transform:translateX(-100%); }
+    100%{ transform:translateX(220%); }
+  }
+
+  /* ---------- LEVEL SELECT ---------- */
+  .topbar{width:100%; max-width:480px; display:flex; align-items:center; gap:12px; margin-bottom:18px;}
+  .icon-btn{
+    position:relative; overflow:hidden;
+    width:42px; height:42px; border-radius:13px;
+    background:linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.1); color:var(--text); display:flex; align-items:center;
+    justify-content:center; font-size:18px; cursor:pointer; flex-shrink:0;
+    backdrop-filter:blur(10px); box-shadow:0 4px 14px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.07);
+    transition:transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease;
+  }
+  .icon-btn:active{transform:scale(.88) rotate(-4deg);}
+  #btn-restart-inline.spin-once{animation:spin-once .5s ease;}
+  @keyframes spin-once{to{transform:rotate(360deg);}}
+  .topbar h2{margin:0; font-size:19px; font-weight:800; letter-spacing:.5px;}
+  .topbar .topbar-sub{font-size:11px; color:var(--text-dim); font-weight:600; margin-top:4px;}
+
+  .level-list{
+    width:100%; max-width:480px; display:flex; flex-direction:column; gap:8px;
+  }
+  .level-row{
+    overflow:hidden;
+    display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px;
+    background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    border:1px solid var(--card-line); position:relative; cursor:pointer;
+    transition:transform .12s ease, border-color .2s ease;
+  }
+  .level-row:active{transform:scale(.98);}
+  .level-row.locked{opacity:.42; cursor:default;}
+  .level-row.done{border-color:rgba(255,203,87,.55); box-shadow:0 0 0 1px rgba(255,203,87,.25) inset;}
+  .level-row .lvl-badge{
+    flex-shrink:0; width:38px; height:38px; border-radius:11px; display:flex; align-items:center;
+    justify-content:center; font-weight:800; font-size:15px;
+    background:linear-gradient(145deg, rgba(139,124,255,.28), rgba(57,211,240,.14));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.15);
+  }
+  .level-row.done .lvl-badge{
+    background:linear-gradient(145deg, rgba(255,203,87,.4), rgba(255,157,87,.18));
+  }
+  .level-row .lvl-info{flex:1; min-width:0;}
+  .level-row .lvl-title{font-size:14px; font-weight:700; color:var(--text);}
+  .level-row .lvl-size{font-size:11px; color:var(--text-dim); font-weight:600; margin-top:1px;}
+  .level-row .lvl-result{text-align:right; flex-shrink:0;}
+  .level-row .lvl-time{font-size:15px; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums;}
+  .level-row .lvl-time.empty{color:var(--text-dim); font-weight:600; font-size:12px;}
+  .level-row .lvl-stars{font-size:10px; letter-spacing:1.5px; color:var(--gold); margin-top:2px;}
+  .level-row .lock-ic{font-size:16px; flex-shrink:0;}
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .achv-row{
+    display:flex; align-items:center; gap:14px; padding:13px 14px; border-radius:14px;
+    background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    border:1px solid var(--card-line); position:relative; overflow:hidden;
+  }
+  .achv-row.unlocked{
+    border-color:rgba(255,203,87,.5); box-shadow:0 0 0 1px rgba(255,203,87,.2) inset;
+    background:linear-gradient(160deg, rgba(255,203,87,.1), rgba(255,255,255,.02));
+  }
+  .achv-row .achv-icon{
+    flex-shrink:0; width:44px; height:44px; border-radius:13px; display:flex; align-items:center;
+    justify-content:center; font-size:21px;
+    background:linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    filter:grayscale(1); opacity:.4;
+  }
+  .achv-row.unlocked .achv-icon{
+    background:linear-gradient(145deg, rgba(255,203,87,.4), rgba(255,157,87,.18));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.15), 0 2px 10px rgba(255,203,87,.35);
+    filter:none; opacity:1;
+  }
+  .achv-row .achv-info{flex:1; min-width:0;}
+  .achv-row .achv-title{font-size:14px; font-weight:700; color:var(--text);}
+  .achv-row.unlocked .achv-title{color:#ffe6a8;}
+  .achv-row .achv-desc{font-size:11.5px; color:var(--text-dim); margin-top:1px; line-height:1.35;}
+  .achv-row .achv-check{font-size:18px; flex-shrink:0; color:var(--gold);}
+
+  /* ---------- ACHIEVEMENT TOAST ---------- */
+  #toast-layer{
+    position:fixed; top:16px; left:0; right:0; z-index:80; display:flex; flex-direction:column;
+    align-items:center; gap:8px; pointer-events:none; padding:0 16px;
+  }
+  .achv-toast{
+    display:flex; align-items:center; gap:12px; max-width:380px; width:100%;
+    background:linear-gradient(135deg, #241a4a, #150c30); border:1px solid rgba(255,203,87,.5);
+    border-radius:16px; padding:12px 16px; box-shadow:0 12px 34px rgba(0,0,0,.5), 0 0 0 1px rgba(255,203,87,.15);
+    animation:toast-in .45s cubic-bezier(.34,1.4,.4,1), toast-out .4s ease forwards;
+    animation-delay:0s, 2.6s;
+  }
+  .achv-toast .t-icon{
+    width:38px; height:38px; border-radius:11px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:19px; background:linear-gradient(145deg, rgba(255,203,87,.4), rgba(255,157,87,.18));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.15);
+  }
+  .achv-toast .t-label{font-size:10px; letter-spacing:1px; color:var(--gold); font-weight:700;}
+  .achv-toast .t-title{font-size:14px; font-weight:800; color:var(--text); margin-top:1px;}
+  .achv-toast .t-body{flex:1; min-width:0;}
+  .achv-toast .t-reward{
+    flex-shrink:0; display:flex; align-items:center; gap:5px; padding:6px 10px; border-radius:12px;
+    background:linear-gradient(160deg, rgba(255,203,87,.28), rgba(255,255,255,.03));
+    border:1px solid rgba(255,203,87,.55);
+    font-size:13px; font-weight:800; color:#ffe6a8;
+    opacity:0; transform:scale(.5);
+    animation:reward-pop .5s cubic-bezier(.34,1.56,.64,1) .35s forwards;
+  }
+  @keyframes reward-pop{
+    0%{ opacity:0; transform:scale(.5) translateY(4px); }
+    60%{ opacity:1; transform:scale(1.15) translateY(-2px); }
+    100%{ opacity:1; transform:scale(1) translateY(0); }
+  }
+  .achv-toast.has-reward{
+    box-shadow:0 12px 34px rgba(0,0,0,.5), 0 0 0 1px rgba(255,203,87,.15), 0 0 26px rgba(255,203,87,.35);
+  }
+  @keyframes toast-in{
+    from{ transform:translateY(-30px) scale(.9); opacity:0; }
+    to{ transform:translateY(0) scale(1); opacity:1; }
+  }
+  @keyframes toast-out{
+    to{ transform:translateY(-20px); opacity:0; }
+  }
+
+  /* ---------- GAME ---------- */
+  .game-header{width:100%; max-width:480px; display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+  .game-header .center-info{text-align:center;}
+  .game-header .center-info .lvl-label{font-size:13px; font-weight:700; color:var(--text-dim); letter-spacing:.5px;}
+  .game-header .center-info .timer{font-size:20px; font-weight:800; font-variant-numeric:tabular-nums;}
+
+  .toolbar{width:100%; max-width:480px; display:flex; gap:10px; margin-bottom:14px;}
+  .tool-btn{
+    position:relative; flex:1; overflow:hidden;
+    background:linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.09); border-radius:16px;
+    color:var(--text); padding:12px 6px 10px; font-size:11.5px; font-weight:700;
+    display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 4px 14px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06);
+    transition:transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, border-color .2s ease;
+    letter-spacing:.2px;
+  }
+  .tool-btn::before{
+    content:""; position:absolute; inset:0; border-radius:16px; opacity:0;
+    background:radial-gradient(circle at 50% 0%, rgba(139,124,255,.35), transparent 70%);
+    transition:opacity .2s ease;
+  }
+  .tool-btn:hover::before{opacity:1;}
+  .tool-btn:active{transform:scale(.92) translateY(1px);}
+  .tool-btn .ic-badge{
+    width:34px; height:34px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+    font-size:16px; position:relative; z-index:1;
+    background:linear-gradient(145deg, rgba(139,124,255,.28), rgba(57,211,240,.14));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.15), 0 2px 8px rgba(139,124,255,.25);
+    transition:transform .15s ease;
+  }
+  .tool-btn:active .ic-badge{transform:scale(.85) rotate(-6deg);}
+  .tool-btn#btn-hint .ic-badge{
+    background:linear-gradient(145deg, rgba(255,203,87,.35), rgba(255,157,87,.16));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.15), 0 2px 8px rgba(255,203,87,.3);
+  }
+  .tool-btn#btn-reset .ic-badge{
+    background:linear-gradient(145deg, rgba(255,93,122,.28), rgba(255,93,122,.1));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.15), 0 2px 8px rgba(255,93,122,.25);
+  }
+  .tool-btn .label{position:relative; z-index:1; color:var(--text-dim); font-weight:700;}
+  .tool-btn:disabled{opacity:.32; filter:grayscale(.4);}
+  .tool-btn:disabled:active{transform:none;}
+  .tool-btn .ripple{
+    position:absolute; border-radius:50%; background:rgba(255,255,255,.5); transform:scale(0);
+    animation:ripple-anim .5s ease-out forwards; pointer-events:none;
+  }
+  @keyframes ripple-anim{to{transform:scale(3); opacity:0;}}
+  .hint-badge{
+    position:absolute; top:2px; right:8px; min-width:16px; height:16px; padding:0 3px;
+    background:linear-gradient(135deg,#ffcb57,#ff9d57); border-radius:8px; font-size:9px;
+    display:flex; align-items:center; justify-content:center; color:#2a1000; font-weight:800;
+    box-shadow:0 2px 6px rgba(255,157,87,.5); z-index:2;
+  }
+
+  .board-wrap{width:100%; max-width:min(480px, 92vw); aspect-ratio:1; margin:0 auto;
+    background:rgba(0,0,0,.25); border-radius:18px; padding:8px; border:1px solid var(--card-line);
+    box-shadow:0 20px 60px rgba(0,0,0,.4); position:relative; overflow:hidden;
+    transition:box-shadow .3s ease;
+  }
+  .board-wrap.victory-zoom{
+    animation:victory-zoom-anim .9s cubic-bezier(.34,1.2,.4,1);
+    box-shadow:0 20px 70px rgba(255,203,87,.35), 0 0 0 2px rgba(255,203,87,.4);
+    z-index:5;
+  }
+  @keyframes victory-zoom-anim{
+    0%{ transform:scale(1); }
+    35%{ transform:scale(1.09); }
+    65%{ transform:scale(1.04); }
+    100%{ transform:scale(1); }
+  }
+  .board-shimmer{
+    position:absolute; top:0; left:-60%; width:60%; height:100%; pointer-events:none; z-index:6;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.55) 45%, rgba(255,203,87,.5) 55%, transparent);
+    animation:shimmer-sweep 1s ease forwards;
+  }
+  @keyframes shimmer-sweep{
+    0%{ left:-60%; opacity:.9; }
+    100%{ left:110%; opacity:0; }
+  }
+  .board{width:100%; height:100%; display:grid; gap:2px; border-radius:12px; overflow:hidden;}
+  .cell{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; user-select:none; font-size:min(4.2vw, 20px);
+    transition:filter .1s ease;
+  }
+  .cell::before{content:""; position:absolute; inset:0; background:rgba(255,255,255,0); transition:background .1s;}
+  .cell:active::before{background:rgba(255,255,255,.15);}
+  .cell .mark{position:relative; z-index:1; pointer-events:none; display:inline-block;}
+  .cell.mark-x .mark{color:rgba(20,15,45,.55); font-size:min(4.6vw, 22px); font-weight:700;}
+  .cell.mark-queen .mark{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));}
+  .cell.mark-queen .mark .piece-emoji{display:block; font-size:min(6vw, 28px); line-height:1;}
+  .cell.conflict{box-shadow:inset 0 0 0 3px var(--danger);}
+  .cell.conflict.mark-queen .mark{filter:drop-shadow(0 0 6px rgba(255,93,122,.9));}
+  .cell.pop-queen .mark{animation:pop-queen-anim .38s cubic-bezier(.34,1.56,.64,1);}
+  .cell.pop-x .mark{animation:pop-x-anim .25s ease;}
+  .cell.queen-glow{ z-index:2; }
+  .cell.queen-glow .mark{
+    animation:queen-glow-anim .7s ease-in-out;
+  }
+  @keyframes queen-glow-anim{
+    0%{ filter:drop-shadow(0 0 2px rgba(255,203,87,0)); transform:scale(1); }
+    50%{ filter:drop-shadow(0 0 14px rgba(255,203,87,.95)) drop-shadow(0 0 26px rgba(255,203,87,.5)); transform:scale(1.22); }
+    100%{ filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)); transform:scale(1); }
+  }
+  @keyframes pop-queen-anim{
+    0%{transform:scale(.2) rotate(-25deg); opacity:0;}
+    55%{transform:scale(1.3) rotate(6deg); opacity:1;}
+    100%{transform:scale(1) rotate(0deg);}
+  }
+  @keyframes pop-x-anim{
+    0%{transform:scale(.3); opacity:0;}
+    100%{transform:scale(1); opacity:1;}
+  }
+  .cell.hint-glow{ z-index:3; }
+  .cell.hint-glow::after{
+    content:""; position:absolute; inset:-3px; border-radius:9px; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,203,87,.6), transparent 72%);
+    box-shadow:0 0 0 2px rgba(255,203,87,.85);
+    animation:hint-ring-pulse 1.9s ease-out forwards;
+  }
+  .cell.hint-glow .mark{
+    animation:pop-queen-anim .38s cubic-bezier(.34,1.56,.64,1), hint-mark-glow 1.9s ease-in-out 1;
+  }
+  @keyframes hint-ring-pulse{
+    0%{ opacity:0; transform:scale(.6); }
+    20%{ opacity:1; transform:scale(1.18); }
+    55%{ opacity:.9; transform:scale(1.05); }
+    100%{ opacity:0; transform:scale(1.3); }
+  }
+  @keyframes hint-mark-glow{
+    0%{ filter:drop-shadow(0 0 2px rgba(255,203,87,0)); }
+    25%{ filter:drop-shadow(0 0 16px rgba(255,203,87,1)) drop-shadow(0 0 30px rgba(255,203,87,.75)); }
+    65%{ filter:drop-shadow(0 0 16px rgba(255,203,87,1)) drop-shadow(0 0 30px rgba(255,203,87,.75)); }
+    100%{ filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+  }
+
+  .hint-msg{margin-top:14px; font-size:12.5px; color:var(--text-dim); text-align:center; min-height:16px;}
+
+  /* ---------- TUTORIAL ---------- */
+  .toolbar.tut-locked .tool-btn{pointer-events:none; opacity:.3;}
+  .tutorial-overlay{position:fixed; inset:0; z-index:70; display:none; pointer-events:none;}
+  .tutorial-overlay.active{display:block;}
+  .tutorial-spotlight{
+    position:absolute; border-radius:14px; pointer-events:none; opacity:0;
+    box-shadow:0 0 0 9999px rgba(4,2,15,.8);
+    transition:left .4s cubic-bezier(.4,0,.2,1), top .4s cubic-bezier(.4,0,.2,1),
+      width .4s cubic-bezier(.4,0,.2,1), height .4s cubic-bezier(.4,0,.2,1), opacity .25s ease;
+  }
+  .tutorial-spotlight.on{opacity:1; animation:tut-pulse-ring 1.5s ease-in-out infinite;}
+  @keyframes tut-pulse-ring{
+    0%,100%{ box-shadow:0 0 0 9999px rgba(4,2,15,.8), 0 0 0 0 rgba(139,124,255,.55); }
+    50%{ box-shadow:0 0 0 9999px rgba(4,2,15,.8), 0 0 0 9px rgba(139,124,255,0); }
+  }
+  .tutorial-tooltip{
+    position:absolute; width:270px; max-width:80vw;
+    background:linear-gradient(160deg, #241a4a, #150c30); border:1px solid rgba(139,124,255,.55);
+    border-radius:18px; padding:16px 18px; box-shadow:0 24px 60px rgba(0,0,0,.55);
+    pointer-events:auto; opacity:0; transform:translateY(6px);
+    transition:left .4s cubic-bezier(.4,0,.2,1), top .4s cubic-bezier(.4,0,.2,1), opacity .3s ease, transform .3s ease;
+  }
+  .tutorial-tooltip.visible{opacity:1; transform:translateY(0);}
+  .tutorial-tooltip.center{ left:50%; top:50%; transform:translate(-50%,-50%); width:300px; }
+  .tutorial-tooltip.center.visible{ transform:translate(-50%,-50%); }
+  .tt-step{font-size:10px; letter-spacing:1.5px; color:var(--accent2); font-weight:800; margin-bottom:6px;}
+  .tt-text{font-size:13.5px; line-height:1.55; color:var(--text); margin-bottom:14px;}
+  .tt-btn{width:100%; padding:12px; font-size:14px;}
+
+  /* ---------- MODALS ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(6,4,20,.72); backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center; z-index:50; padding:20px;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal-box{
+    background:linear-gradient(160deg, #1c1440, #120a2c); border:1px solid var(--card-line);
+    border-radius:22px; padding:26px 22px; max-width:400px; width:100%; max-height:85vh; overflow-y:auto;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  .modal-box h3{margin:0 0 14px; font-size:19px; letter-spacing:.5px;}
+  .modal-close{position:sticky; top:0; float:right; background:rgba(255,255,255,.08); border:none; color:var(--text);
+    width:30px; height:30px; border-radius:50%; font-size:15px; cursor:pointer;}
+
+  /* ---------- CHEST OPENING ---------- */
+  .chest-overlay{
+    position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 38%, rgba(90,50,160,.5), rgba(6,4,20,.96));
+    backdrop-filter:blur(3px); flex-direction:column; padding:24px;
+  }
+  .chest-overlay.active{display:flex;}
+  .chest-stage{
+    position:relative; width:100%; max-width:320px; height:300px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .chest-rays{
+    position:absolute; width:290px; height:290px; border-radius:50%; pointer-events:none;
+    background:conic-gradient(from 0deg,
+      rgba(255,203,87,.22) 0deg, transparent 20deg,
+      rgba(139,124,255,.2) 45deg, transparent 65deg,
+      rgba(255,203,87,.22) 90deg, transparent 110deg,
+      rgba(139,124,255,.2) 135deg, transparent 155deg,
+      rgba(255,203,87,.22) 180deg, transparent 200deg,
+      rgba(139,124,255,.2) 225deg, transparent 245deg,
+      rgba(255,203,87,.22) 270deg, transparent 290deg,
+      rgba(139,124,255,.2) 315deg, transparent 335deg, rgba(255,203,87,.22) 360deg);
+    animation:rays-spin 14s linear infinite; opacity:.7;
+  }
+  @keyframes rays-spin{ to{ transform:rotate(360deg); } }
+  .chest-pedestal{
+    position:absolute; bottom:36px; width:150px; height:24px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(139,124,255,.55), transparent 72%);
+    filter:blur(3px);
+  }
+  .chest-glow{
+    position:absolute; width:230px; height:230px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,224,130,.18) 0%, rgba(139,124,255,.1) 45%, transparent 72%);
+    filter:blur(3px); animation:glow-idle 2.6s ease-in-out infinite alternate; transition:background .4s ease;
+  }
+  @keyframes glow-idle{from{opacity:.55; transform:scale(1);} to{opacity:.85; transform:scale(1.05);}}
+  .chest-stage.leaking .chest-glow{
+    background:radial-gradient(circle, rgba(255,224,130,.65) 0%, rgba(255,203,87,.3) 45%, transparent 72%);
+    filter:blur(4px); animation:glow-pulse .5s ease-in-out infinite alternate;
+  }
+  @keyframes glow-pulse{from{opacity:.7; transform:scale(1);} to{opacity:1; transform:scale(1.14);}}
+
+  .chest-box{position:relative; width:174px; height:150px; margin-top:18px; animation:chest-idle-bob 2.8s ease-in-out infinite;}
+  .chest-svg{
+    width:100%; height:100%; display:block; overflow:visible;
+    shape-rendering:geometricPrecision;
+    filter:drop-shadow(0 20px 30px rgba(0,0,0,.5)) drop-shadow(0 0 20px rgba(139,124,255,.3));
+  }
+  #chest-lid{transform-box:fill-box; transform-origin:50% 100%; transition:opacity .3s ease;}
+  #chest-lock{transform-box:fill-box; transform-origin:50% 50%;}
+  #chest-inside{transition:opacity .4s ease;}
+  .chest-stage.leaking #chest-inside{opacity:1;}
+  @keyframes chest-idle-bob{0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);}}
+  .chest-box.shaking{animation:chest-shake .9s ease-in-out;}
+  @keyframes chest-shake{
+    0%,100%{transform:translateX(0) rotate(0deg);}
+    10%{transform:translateX(-3px) rotate(-2deg);}
+    20%{transform:translateX(4px) rotate(2deg);}
+    30%{transform:translateX(-6px) rotate(-3deg);}
+    40%{transform:translateX(6px) rotate(3deg);}
+    50%{transform:translateX(-8px) rotate(-4deg);}
+    60%{transform:translateX(8px) rotate(4deg);}
+    70%{transform:translateX(-6px) rotate(-3deg);}
+    80%{transform:translateX(5px) rotate(2deg);}
+    90%{transform:translateX(-3px) rotate(-1deg);}
+  }
+  #chest-lid.opening{animation:lid-fly .65s cubic-bezier(.34,1.05,.64,1) forwards;}
+  @keyframes lid-fly{
+    0%{transform:rotate(0deg) translateY(0); opacity:1;}
+    55%{transform:rotate(-95deg) translateY(-36px); opacity:1;}
+    100%{transform:rotate(-125deg) translateY(-95px); opacity:0;}
+  }
+  #chest-lock.bursting{animation:lock-burst .5s ease-out forwards;}
+  @keyframes lock-burst{
+    0%{transform:scale(1); opacity:1;}
+    55%{transform:scale(1.8); opacity:1;}
+    100%{transform:scale(.2); opacity:0;}
+  }
+  .chest-spark{
+    position:absolute; left:50%; top:50%; font-size:15px; pointer-events:none; z-index:3;
+    transform:translate(-50%,-50%); animation:spark-fly .85s ease-out forwards;
+  }
+  @keyframes spark-fly{
+    0%{opacity:0; transform:translate(-50%,-50%) rotate(var(--ang)) translateY(0) scale(.3);}
+    25%{opacity:1;}
+    100%{opacity:0; transform:translate(-50%,-50%) rotate(var(--ang)) translateY(calc(-1 * var(--dist))) scale(1.15);}
+  }
+  .chest-idle-spark{
+    position:absolute; font-size:11px; pointer-events:none; opacity:0; z-index:1;
+    animation:idle-spark-float 1.8s ease-out forwards;
+  }
+  @keyframes idle-spark-float{
+    0%{opacity:0; transform:translateY(0) scale(.5);}
+    20%{opacity:.9;}
+    100%{opacity:0; transform:translateY(-46px) scale(1);}
+  }
+  .chest-tap-hint{
+    position:absolute; bottom:-20px; left:50%; transform:translateX(-50%);
+    font-size:12px; font-weight:800; letter-spacing:.5px; color:#1c1440; white-space:nowrap; cursor:pointer;
+    background:linear-gradient(135deg, #ffe07a, var(--gold)); padding:8px 18px; border-radius:22px;
+    box-shadow:0 10px 22px rgba(255,203,87,.4), 0 0 0 1px rgba(255,255,255,.3) inset;
+    animation:hint-bob 1.3s ease-in-out infinite;
+  }
+  @keyframes hint-bob{0%,100%{transform:translateX(-50%) translateY(0); box-shadow:0 10px 22px rgba(255,203,87,.4), 0 0 0 1px rgba(255,255,255,.3) inset;} 50%{transform:translateX(-50%) translateY(5px); box-shadow:0 4px 14px rgba(255,203,87,.5), 0 0 0 1px rgba(255,255,255,.3) inset;}}
+  .chest-title{
+    font-size:19px; font-weight:800; color:#fff; text-align:center; margin-bottom:4px; letter-spacing:.3px;
+    text-shadow:0 0 24px rgba(255,203,87,.5);
+  }
+  .chest-sub{font-size:12px; color:var(--text-dim); text-align:center; margin-top:28px; font-weight:600;}
+
+  /* ---------- ACHIEVEMENT ANNOUNCEMENT ---------- */
+  .achv-badge-wrap{position:relative; width:120px; height:120px; display:flex; align-items:center; justify-content:center; margin-bottom:6px;}
+  .achv-badge-glow{
+    position:absolute; inset:0; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,224,130,.45) 0%, rgba(139,124,255,.22) 45%, transparent 72%);
+    filter:blur(4px); animation:glow-idle 2.6s ease-in-out infinite alternate;
+  }
+  .achv-badge{
+    position:relative; width:96px; height:96px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:44px; background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.16), rgba(20,10,40,.9));
+    border:3px solid var(--gold); box-shadow:0 0 24px rgba(255,203,87,.55), inset 0 0 14px rgba(139,124,255,.5);
+    animation:achv-badge-pop .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes achv-badge-pop{
+    0%{ transform:scale(.4); opacity:0; }
+    60%{ transform:scale(1.12); opacity:1; }
+    100%{ transform:scale(1); }
+  }
+  .achv-desc{max-width:280px; margin-top:8px; line-height:1.5;}
+  .achv-reward-pill{
+    display:flex; align-items:center; gap:6px; margin-top:16px; padding:8px 16px; border-radius:20px;
+    background:linear-gradient(160deg, rgba(255,203,87,.16), rgba(255,255,255,.02));
+    border:1px solid rgba(255,203,87,.4); font-size:14px; font-weight:800; color:#ffe6a8;
+  }
+
+  .chest-cards{display:none; gap:12px; flex-wrap:wrap; justify-content:center; max-width:360px; margin-top:6px;}
+  .chest-card{width:78px; height:104px; cursor:pointer; position:relative;}
+  .cc-face{
+    position:absolute; inset:0; border-radius:13px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px;
+    background:linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
+    border:1.5px solid var(--card-line); box-shadow:0 10px 22px rgba(0,0,0,.4);
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s ease, box-shadow .3s ease, border-color .3s ease, filter .3s ease;
+  }
+  .cc-face.rarity-rare{border-color:rgba(90,170,255,.6); box-shadow:0 0 16px rgba(90,170,255,.3);}
+  .cc-face.rarity-epic{border-color:rgba(190,110,255,.65); box-shadow:0 0 16px rgba(190,110,255,.35);}
+  .cc-face.rarity-legendary{border-color:rgba(255,203,87,.7); box-shadow:0 0 20px rgba(255,203,87,.4);}
+  .cc-icon{font-size:27px; line-height:1;}
+  .cc-title{font-size:13px; font-weight:800; color:var(--gold); margin-top:4px;}
+  .cc-sub{font-size:8.5px; font-weight:700; letter-spacing:.3px; color:var(--text-dim); margin-top:2px; text-align:center;}
+  .chest-card.uncollected{animation:card-tap-pulse 1.3s ease-in-out infinite;}
+  .chest-card.uncollected .cc-face{opacity:.6; filter:grayscale(.35) brightness(.85);}
+  @keyframes card-tap-pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.06); }
+  }
+  .cc-take-badge{
+    position:absolute; left:50%; bottom:-9px; transform:translateX(-50%);
+    background:linear-gradient(135deg, var(--gold), #ff9d57); color:#231400;
+    font-size:9px; font-weight:800; letter-spacing:.3px; padding:3px 9px; border-radius:8px;
+    box-shadow:0 4px 10px rgba(0,0,0,.35); white-space:nowrap;
+  }
+  .chest-card.collected .cc-take-badge{display:none;}
+  .chest-card.collected .cc-face{
+    opacity:1; filter:none; border-color:rgba(75,227,163,.65);
+    box-shadow:0 10px 22px rgba(0,0,0,.4), 0 0 18px rgba(75,227,163,.5);
+  }
+  .chest-card.collected{animation:card-collect-pop .4s ease; cursor:default;}
+  @keyframes card-collect-pop{
+    0%{ transform:scale(1); }
+    45%{ transform:scale(1.2); }
+    100%{ transform:scale(1); }
+  }
+  .cc-check{
+    position:absolute; top:-7px; right:-7px; width:20px; height:20px; border-radius:50%;
+    background:var(--good); color:#04231a; font-size:12px; font-weight:900;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 3px 8px rgba(0,0,0,.4);
+    opacity:0; transform:scale(0); z-index:2;
+    transition:opacity .2s ease, transform .2s cubic-bezier(.34,1.56,.64,1);
+  }
+  .chest-card.collected .cc-check{opacity:1; transform:scale(1);}
+  .chest-continue{display:none; margin-top:20px; width:100%; max-width:280px;}
+  .rule-step{display:flex; gap:12px; margin-bottom:16px; align-items:flex-start;}
+  .rule-num{
+    flex-shrink:0; width:26px; height:26px; border-radius:50%; background:rgba(139,124,255,.2);
+    border:1px solid var(--accent); display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:13px; color:var(--accent2);
+  }
+  .rule-step p{margin:0; font-size:13.5px; line-height:1.5; color:var(--text);}
+
+  .win-crown{text-align:center; margin-bottom:6px; filter:drop-shadow(0 0 20px rgba(255,203,87,.6)); animation:crown-glow 1.6s ease-in-out infinite;}
+  .win-crown-icon{display:inline-block; font-size:56px; line-height:1;}
+  @keyframes crown-glow{
+    0%,100%{ filter:drop-shadow(0 0 16px rgba(255,203,87,.5)); transform:scale(1); }
+    50%{ filter:drop-shadow(0 0 32px rgba(255,203,87,.9)); transform:scale(1.08); }
+  }
+  .win-title{text-align:center; font-size:20px; font-weight:800; margin-bottom:4px;}
+  .win-level-label{
+    text-align:center; font-size:12px; font-weight:800; letter-spacing:1.5px; color:var(--gold);
+    margin-bottom:12px; text-transform:uppercase;
+  }
+  .win-stars{text-align:center; font-size:30px; letter-spacing:6px; margin:10px 0;}
+  .win-stars span{display:inline-block; opacity:0; transform:scale(0) rotate(-40deg); animation:star-pop .45s cubic-bezier(.34,1.56,.64,1) forwards;}
+  @keyframes star-pop{ to{ opacity:1; transform:scale(1) rotate(0deg); } }
+  .win-coins{
+    display:flex; align-items:center; justify-content:center; gap:6px; margin:2px 0 8px;
+    font-size:18px; font-weight:800; color:#ffe6a8;
+    opacity:0; transform:translateY(6px) scale(.7);
+    animation:coin-earn-pop .5s cubic-bezier(.34,1.56,.64,1) .55s forwards;
+  }
+  @keyframes coin-earn-pop{
+    0%{ opacity:0; transform:translateY(6px) scale(.7); }
+    60%{ opacity:1; transform:translateY(-3px) scale(1.15); }
+    100%{ opacity:1; transform:translateY(0) scale(1); }
+  }
+  .win-stats{display:flex; justify-content:space-around; margin:16px 0;}
+  .win-stat{text-align:center;}
+  .win-stat .v{font-size:18px; font-weight:800; color:var(--gold);}
+  .win-stat .l{font-size:11px; color:var(--text-dim); margin-top:2px;}
+  .win-actions{display:flex; flex-direction:column; gap:10px; margin-top:16px;}
+
+  @media (max-width:360px){
+    .icons-logo{gap:4px;}
+    .level-grid{grid-template-columns:repeat(4,1fr);}
+  }
+
+  /* ---------- CONFETTI ---------- */
+  #confetti-layer{position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden;}
+  .confetti-piece{
+    position:absolute; top:-10px; border-radius:2px; opacity:.95;
+    animation:confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall{
+    to{ transform:translateY(115vh) rotate(var(--rot)); opacity:.9; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="toast-layer"></div>
+
+<!-- ============ HOME SCREEN ============ -->
+<div class="screen active" id="screen-home">
+
+  <div class="hud-row">
+    <div class="hud-player">
+      <div class="hud-avatar" id="hud-avatar-btn">
+        <span class="hud-avatar-icon" id="hud-avatar-icon">💎</span>
+      </div>
+      <div class="hud-player-info">
+        <div class="hud-player-lvl" id="hud-level-label">Seviye 1</div>
+        <div class="hud-xp-track"><div class="hud-xp-fill" id="hud-xp-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="hud-side">
+      <div class="hud-coin" id="hud-coin-badge">
+        <span class="coin-dot md"></span>
+        <span class="coin-num" id="hud-coin-num">0</span>
+      </div>
+      <div class="hud-star" id="hud-star-badge">
+        <span class="star-ic">🌟</span>
+        <span class="star-num" id="hud-star-num">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="currency-row">
+    <div class="currency-pill">
+      <span class="cur-ic">⭐</span>
+      <div><div class="cur-num" id="stat-stars">0</div><div class="cur-lbl">YILDIZ</div></div>
+    </div>
+    <div class="currency-pill">
+      <span class="cur-ic">🏆</span>
+      <div><div class="cur-num" id="stat-completed">0</div><div class="cur-lbl">TAMAMLANAN</div></div>
+    </div>
+    <div class="currency-pill currency-pill-gift" id="hud-gift-badge">
+      <span class="hud-badge" id="hud-gift-dot"></span>
+      <span class="cur-ic">🎁</span>
+      <div><div class="cur-num">Günlük</div><div class="cur-lbl">ÖDÜL</div></div>
+    </div>
+  </div>
+
+  <div class="wordmark">
+    <div class="icons-logo">
+      <span class="logo-tile t1">I</span>
+      <span class="logo-tile t2">C</span>
+      <span class="logo-tile t3">O</span>
+      <span class="logo-tile t4">N</span>
+      <span class="logo-tile t5">S</span>
+    </div>
+    <div class="sub">REFO GAMES</div>
+  </div>
+
+  <div class="home-actions">
+    <button class="btn btn-play-hex" id="btn-play"><span class="play-arrow"></span> OYNA <span class="btn-sub" id="continue-label"></span></button>
+  </div>
+
+  <div class="home-level-card" id="btn-levels">
+    <div class="home-level-top">
+      <span class="hl-title" id="home-level-title">BÖLÜM 1</span>
+      <span class="hl-pct" id="home-level-pct">0%</span>
+    </div>
+    <div class="home-level-dots" id="home-level-dots"></div>
+    <div class="home-level-next"><span class="diamond">◆</span><span id="home-level-next-label">Sonraki Bölüm: 2</span><span class="diamond">◆</span></div>
+  </div>
+
+  <div class="howto-card" id="btn-howto">
+    <span class="howto-ic">❓</span>
+    <span class="howto-text">Nasıl Oynanır?</span>
+    <span class="howto-arrow">›</span>
+  </div>
+
+  <div class="stats-detail-card" id="stats-detail-card">
+    <div class="stats-detail-title">İSTATİSTİKLER</div>
+    <div class="stats-detail-row">
+      <span class="sd-ic">⚡</span>
+      <div class="sd-info">
+        <div class="sd-lbl">En İyi Süre</div>
+        <div class="sd-sub" id="stat-best-level">Henüz yok</div>
+      </div>
+      <div class="sd-val" id="stat-best-time">--:--</div>
+    </div>
+    <div class="stats-detail-row">
+      <span class="sd-ic">🐢</span>
+      <div class="sd-info">
+        <div class="sd-lbl">En Uzun Süre</div>
+        <div class="sd-sub" id="stat-worst-level">Henüz yok</div>
+      </div>
+      <div class="sd-val" id="stat-worst-time">--:--</div>
+    </div>
+    <div class="stats-detail-row">
+      <span class="sd-ic sd-ic-avg"><span class="avg-bar b1"></span><span class="avg-bar b2"></span><span class="avg-bar b3"></span></span>
+      <div class="sd-info">
+        <div class="sd-lbl">Ortalama Süre</div>
+        <div class="sd-sub">Tüm tamamlanan bölümler</div>
+      </div>
+      <div class="sd-val" id="stat-avg-time">--:--</div>
+    </div>
+  </div>
+
+  <div class="bottom-dock">
+    <div class="dock-btn" id="btn-achievements">
+      <div class="dock-ic">🏆</div>
+      <div class="dock-lbl">BAŞARILAR</div>
+    </div>
+    <div class="dock-btn" id="btn-levels-dock">
+      <div class="dock-ic"><span class="dock-ic-levels"><span></span><span></span><span></span><span></span></span></div>
+      <div class="dock-lbl">BÖLÜMLER</div>
+    </div>
+    <div class="dock-btn" id="btn-store">
+      <div class="dock-ic">🛍️</div>
+      <div class="dock-lbl">MAĞAZA</div>
+    </div>
+    <div class="dock-btn" id="btn-settings">
+      <div class="dock-ic">⚙️</div>
+      <div class="dock-lbl">AYARLAR</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STORE ============ -->
+<div class="screen" id="screen-store">
+  <div class="topbar">
+    <button class="icon-btn" id="back-from-store">←</button>
+    <div>
+      <h2>🛍️ Mağaza</h2>
+      <div class="topbar-sub">Sevdiğin ikonla oyna</div>
+    </div>
+  </div>
+  <div class="store-balances-row">
+    <div class="store-balance">
+      <span class="coin-dot md"></span>
+      <span class="store-balance-num" id="store-coin-num">0</span>
+      <span class="store-balance-lbl">ALTIN</span>
+    </div>
+    <div class="store-balance store-balance-star">
+      <span class="star-ic" style="font-size:17px;">🌟</span>
+      <span class="store-balance-num" id="store-star-num">0</span>
+      <span class="store-balance-lbl">ŞANS YILDIZI</span>
+    </div>
+  </div>
+
+  <div class="store-section-title">💡 İpuçları · Şans Yıldızı ile</div>
+  <div class="store-hint-card" id="store-hint-card"></div>
+
+  <div class="store-section-title">🧩 İkonlar · Altın ile</div>
+  <div class="store-grid" id="store-grid"></div>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<div class="screen" id="screen-settings">
+  <div class="topbar">
+    <button class="icon-btn" id="back-from-settings">←</button>
+    <div>
+      <h2>⚙️ Ayarlar</h2>
+      <div class="topbar-sub">Oyun tercihleri</div>
+    </div>
+  </div>
+
+  <div class="settings-card music-card">
+    <div class="settings-card-title">Müzik</div>
+    <div class="settings-card-desc">Oynarken çalacak arka plan müziğini seç, istersen müziksiz de oynayabilirsin.</div>
+    <div class="music-options" id="music-options">
+      <button class="music-option" data-track="none">
+        <span class="music-opt-icon">🔇</span>
+        <span class="music-opt-label">Müziksiz</span>
+        <span class="music-opt-check">✓</span>
+      </button>
+      <button class="music-option" data-track="calm">
+        <span class="music-opt-icon">🎵</span>
+        <span class="music-opt-label">Müzik 1 · Sakin</span>
+        <span class="music-opt-check">✓</span>
+      </button>
+      <button class="music-option" data-track="upbeat">
+        <span class="music-opt-icon">🎶</span>
+        <span class="music-opt-label">Müzik 2 · Enerjik</span>
+        <span class="music-opt-check">✓</span>
+      </button>
+      <button class="music-option" data-track="retro">
+        <span class="music-opt-icon">🕹️</span>
+        <span class="music-opt-label">Müzik 3 · Retro</span>
+        <span class="music-opt-check">✓</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <div class="settings-card-title">Tehlikeli Bölge</div>
+    <div class="settings-card-desc">Tüm ilerlemeni (tamamlanan bölümler, en iyi süreler, yıldızlar, başarımlar) siler ve oyunu baştan başlatır. Bu işlem geri alınamaz.</div>
+    <button class="btn btn-danger" id="btn-reset-game">🗑️ Oyunu Sıfırla</button>
+  </div>
+</div>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<div class="screen" id="screen-achievements">
+  <div class="topbar">
+    <button class="icon-btn" id="back-from-achievements">←</button>
+    <div>
+      <h2>🏅 Başarılar</h2>
+      <div class="topbar-sub">Kilidini aç, biriktir</div>
+    </div>
+  </div>
+  <div class="achv-progress-card">
+    <div class="achv-progress-top">
+      <span class="achv-progress-pct" id="achv-progress-pct">0%</span>
+      <span class="achv-progress-count" id="achv-progress-count">0 / 8 kazanıldı</span>
+    </div>
+    <div class="achv-progress-track">
+      <div class="achv-progress-fill" id="achv-progress-fill"></div>
+    </div>
+  </div>
+  <div class="level-list" id="achv-list"></div>
+</div>
+
+<!-- ============ LEVEL SELECT ============ -->
+<div class="screen" id="screen-levels">
+  <div class="topbar">
+    <button class="icon-btn" id="back-from-levels">←</button>
+    <div>
+      <h2><span class="levels-ic"><span></span><span></span><span></span><span></span></span>Bölümler</h2>
+      <div class="topbar-sub" id="levels-progress-label">0 / 40 tamamlandı</div>
+    </div>
+  </div>
+  <div class="level-list" id="level-grid"></div>
+</div>
+
+<!-- ============ GAME SCREEN ============ -->
+<div class="screen" id="screen-game">
+  <div class="game-header">
+    <button class="icon-btn" id="back-from-game">←</button>
+    <div class="center-info">
+      <div class="lvl-label" id="game-level-label">Bölüm 1</div>
+      <div class="timer" id="game-timer">00:00</div>
+    </div>
+    <button class="icon-btn" id="btn-restart-inline">🔄</button>
+  </div>
+
+  <div class="toolbar">
+    <button class="tool-btn" id="btn-undo"><span class="ic-badge">↩️</span><span class="label">Geri Al</span></button>
+    <button class="tool-btn" id="btn-reset"><span class="ic-badge">🗑️</span><span class="label">Temizle</span></button>
+    <button class="tool-btn" id="btn-hint"><span class="ic-badge">💡<span class="hint-badge" id="hint-count">3</span></span><span class="label">İpucu</span></button>
+  </div>
+
+  <div class="board-wrap">
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="hint-msg" id="hint-msg">Tek dokunuş: ✕ &nbsp;·&nbsp; Çift dokunuş: İkon</div>
+</div>
+
+<!-- ============ TUTORIAL OVERLAY ============ -->
+<div class="tutorial-overlay" id="tutorial-overlay">
+  <div class="tutorial-spotlight" id="tutorial-spotlight"></div>
+  <div class="tutorial-tooltip" id="tutorial-tooltip">
+    <div class="tt-step" id="tutorial-step-label">ADIM 1/5</div>
+    <div class="tt-text" id="tutorial-text"></div>
+    <button class="btn btn-primary tt-btn" id="tutorial-next">İleri →</button>
+  </div>
+</div>
+
+<!-- ============ HOW TO PLAY MODAL ============ -->
+<div class="modal-overlay" id="modal-howto">
+  <div class="modal-box">
+    <button class="modal-close" data-close="modal-howto">✕</button>
+    <h3>❓ Nasıl Oynanır</h3>
+    <div class="rule-step"><div class="rule-num">1</div><p>Her <b>satıra</b>, her <b>sütuna</b> ve her <b>renkli bölgeye</b> tam olarak bir ikon yerleştir.</p></div>
+    <div class="rule-step"><div class="rule-num">2</div><p>Bir hücreye <b>tek dokun</b> → ✕ işareti koyar (buraya ikon konamayacağını not almak için). <b>Tekrar dokun</b> → ikon yerleşir. Bir daha dokunursan hücre boşalır.</p></div>
+    <div class="rule-step"><div class="rule-num">3</div><p>İki ikon aynı satırda, sütunda, bölgede ya da <b>çapraz dahil bitişik</b> hücrelerde olamaz. Çakışan ikonlar kırmızı çerçeveyle vurgulanır.</p></div>
+    <div class="rule-step"><div class="rule-num">4</div><p>Takıldığında <b>İpucu</b> kullanabilir, <b>Geri Al</b> ile son hamleni geri çekebilir ya da <b>Temizle</b> ile bulmacayı sıfırlayabilirsin.</p></div>
+    <button class="btn btn-primary" data-close="modal-howto" style="width:100%; margin-top:6px;">Anladım</button>
+  </div>
+</div>
+
+<!-- ============ RESET CONFIRM MODAL ============ -->
+<div class="modal-overlay" id="modal-reset-confirm">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:44px; margin-bottom:8px;">⚠️</div>
+    <h3 style="text-align:center;">Emin misin?</h3>
+    <p style="font-size:13.5px; line-height:1.55; color:var(--text); margin:0 0 20px;">
+      Tüm ilerlemen — tamamlanan bölümler, en iyi süreler, yıldızlar ve başarımlar — kalıcı olarak silinecek. Bu işlem <b>geri alınamaz</b>.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button class="btn btn-danger" id="btn-reset-confirm-yes">Evet, Sıfırla</button>
+      <button class="btn btn-secondary" data-close="modal-reset-confirm">Vazgeç</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WIN MODAL ============ -->
+<div class="modal-overlay" id="modal-win">
+  <div class="modal-box">
+    <div class="win-crown">
+      <span class="win-crown-icon" id="win-crown-icon">💎</span>
+    </div>
+    <div class="win-title" id="win-title">Bölümü Tamamladın!</div>
+    <div class="win-level-label" id="win-level-label">Bölüm 1</div>
+    <div class="win-stars" id="win-stars">★★★</div>
+    <div class="win-coins" id="win-coins"><span class="coin-dot md"></span><span id="win-coins-num">+0</span></div>
+    <div class="win-stats">
+      <div class="win-stat"><div class="v" id="win-time">00:00</div><div class="l">SÜRE</div></div>
+      <div class="win-stat"><div class="v" id="win-hints">0</div><div class="l">İPUCU</div></div>
+      <div class="win-stat"><div class="v" id="win-best">--:--</div><div class="l">EN İYİ</div></div>
+    </div>
+    <div class="win-actions">
+      <button class="btn btn-primary" id="win-next">Sonraki Bölüm →</button>
+      <button class="btn btn-share" id="win-share"><span class="share-ic"></span> WhatsApp'ta Paylaş</button>
+      <button class="btn btn-secondary" id="win-replay">↻ Tekrar Oyna</button>
+      <button class="btn btn-ghost" id="win-menu">Menüye Dön</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ACHIEVEMENT ANNOUNCEMENT ============ -->
+<div class="chest-overlay" id="achv-overlay">
+  <div class="achv-badge-wrap">
+    <div class="achv-badge-glow"></div>
+    <div class="achv-badge" id="achv-badge-icon">🏆</div>
+  </div>
+  <div class="chest-title" id="achv-title-label">Başarı Kazanıldı</div>
+  <div class="chest-sub achv-desc" id="achv-desc-label">Açıklama</div>
+  <div class="achv-reward-pill" id="achv-reward-pill"><span class="coin-dot md"></span>+10</div>
+  <button class="btn btn-primary chest-continue" id="achv-continue" style="display:flex;">Devam Et</button>
+</div>
+
+<!-- ============ CHEST OPENING ============ -->
+<div class="chest-overlay" id="chest-overlay">
+  <div class="chest-title" id="chest-title-label">Bölüm Ödülü</div>
+  <div class="chest-stage" id="chest-stage">
+    <div class="chest-rays"></div>
+    <div class="chest-pedestal"></div>
+    <div class="chest-glow"></div>
+    <div class="chest-box" id="chest-box">
+      <svg id="chest-svg" class="chest-svg" viewBox="0 0 174 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#9df3ff"/>
+            <stop offset="100%" stop-color="#8b7cff"/>
+          </linearGradient>
+          <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffefc2"/>
+            <stop offset="55%" stop-color="#ffcb57"/>
+            <stop offset="100%" stop-color="#e69a1f"/>
+          </linearGradient>
+          <linearGradient id="gGoldHi" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#fff6d8"/>
+            <stop offset="100%" stop-color="#ffcb57"/>
+          </linearGradient>
+          <radialGradient id="gCoin" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#fff3cf"/>
+            <stop offset="100%" stop-color="#ffbf3d"/>
+          </radialGradient>
+          <radialGradient id="gSheen" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- soft contact shadow -->
+        <ellipse cx="87" cy="144" rx="72" ry="10" fill="#1a0f2e" opacity=".28"/>
+        <!-- treasure inside: gold coins + lucky star, revealed as the lid opens -->
+        <g id="chest-inside" opacity="0">
+          <circle cx="66" cy="80" r="10" fill="url(#gCoin)" stroke="#e69a1f" stroke-width="1.5"/>
+          <circle cx="87" cy="73" r="12" fill="url(#gCoin)" stroke="#e69a1f" stroke-width="1.5"/>
+          <circle cx="108" cy="80" r="10" fill="url(#gCoin)" stroke="#e69a1f" stroke-width="1.5"/>
+          <path d="M87 42 l4.2 8.6 9.5 1.4-6.9 6.7 1.6 9.4-8.4-4.4-8.4 4.4 1.6-9.4-6.9-6.7 9.5-1.4z" fill="url(#gGold)" stroke="#fff6d8" stroke-width="1"/>
+        </g>
+        <g id="chest-svg-body">
+          <!-- rounded tile body, matches the app's icon-tile language -->
+          <rect x="12" y="64" width="150" height="78" rx="22" fill="url(#gBody)"/>
+          <rect x="12" y="64" width="150" height="78" rx="22" fill="url(#gSheen)" opacity=".3"/>
+          <!-- gold ribbon band -->
+          <rect x="74" y="64" width="26" height="78" fill="url(#gGold)"/>
+          <!-- glossy diagonal shine, like the coin/logo tiles -->
+          <path d="M22,64 L48,64 L20,142 L14,142 Z" fill="#ffffff" opacity=".15"/>
+          <!-- bottom inset highlight -->
+          <rect x="12" y="132" width="150" height="10" rx="5" fill="#000000" opacity=".12"/>
+        </g>
+        <g id="chest-lid">
+          <!-- rounded tile lid cap -->
+          <rect x="8" y="38" width="158" height="32" rx="16" fill="url(#gBody)"/>
+          <rect x="8" y="38" width="158" height="32" rx="16" fill="url(#gSheen)" opacity=".4"/>
+          <rect x="74" y="38" width="26" height="32" fill="url(#gGold)"/>
+          <path d="M16,38 L38,38 L18,70 L14,70 Z" fill="#ffffff" opacity=".18"/>
+          <g id="chest-lock">
+            <!-- gift-ribbon bow, in place of a padlock -->
+            <path d="M87,55 C87,42 66,36 57,47 C51,55 65,62 87,55 Z" fill="url(#gGold)" stroke="#fff6d8" stroke-width="1.5"/>
+            <path d="M87,55 C87,42 108,36 117,47 C123,55 109,62 87,55 Z" fill="url(#gGold)" stroke="#fff6d8" stroke-width="1.5"/>
+            <circle cx="87" cy="55" r="8" fill="url(#gGoldHi)" stroke="#fff6d8" stroke-width="1.5"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="chest-tap-hint" id="chest-tap-hint">👆 Açmak için dokun</div>
+  </div>
+  <div class="chest-cards" id="chest-cards"></div>
+  <div class="chest-sub" id="chest-sub">Kazandığın ödül seni bekliyor</div>
+  <button class="btn btn-primary chest-continue" id="chest-continue">Devam Et</button>
+</div>
+
+<script>
+/* ================= STAR FIELD ================= */
+(function(){
+  const wrap = document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const d = document.createElement('div');
+    d.className='star-dot';
+    const s = Math.random()*2+1;
+    d.style.width=d.style.height=s+'px';
+    d.style.left=(Math.random()*100)+'%';
+    d.style.top=(Math.random()*100)+'%';
+    d.style.animationDelay=(Math.random()*3.5)+'s';
+    wrap.appendChild(d);
+  }
+})();
+
+/* ================= LEVEL DATA ================= */
+const LEVELS = [{"n": 5, "queens": [0, 2, 4, 1, 3], "region": [[0, 0, 0, 2, 2], [0, 1, 1, 2, 2], [3, 3, 2, 2, 2], [3, 3, 2, 2, 2], [3, 2, 2, 4, 4]]}, {"n": 5, "queens": [0, 3, 1, 4, 2], "region": [[0, 2, 2, 2, 1], [2, 2, 2, 1, 1], [2, 2, 1, 1, 1], [2, 2, 2, 4, 3], [4, 4, 4, 4, 3]]}, {"n": 5, "queens": [0, 3, 1, 4, 2], "region": [[0, 2, 1, 1, 1], [2, 2, 1, 1, 1], [2, 2, 1, 1, 1], [2, 2, 2, 2, 3], [2, 2, 4, 3, 3]]}, {"n": 5, "queens": [0, 3, 1, 4, 2], "region": [[0, 2, 2, 2, 1], [2, 2, 2, 1, 1], [2, 2, 2, 2, 2], [2, 2, 2, 3, 3], [4, 4, 4, 3, 3]]}, {"n": 5, "queens": [4, 1, 3, 0, 2], "region": [[1, 1, 0, 0, 0], [1, 1, 2, 0, 0], [1, 1, 2, 2, 0], [3, 3, 4, 2, 2], [3, 4, 4, 2, 2]]}, {"n": 5, "queens": [0, 2, 4, 1, 3], "region": [[0, 0, 1, 1, 1], [1, 1, 1, 1, 1], [3, 3, 3, 3, 2], [3, 3, 3, 3, 4], [3, 3, 4, 4, 4]]}, {"n": 5, "queens": [4, 2, 0, 3, 1], "region": [[1, 1, 3, 3, 0], [1, 1, 1, 3, 0], [2, 3, 3, 3, 3], [2, 4, 4, 3, 3], [2, 4, 3, 3, 3]]}, {"n": 5, "queens": [3, 1, 4, 2, 0], "region": [[1, 1, 1, 0, 0], [1, 1, 1, 2, 2], [4, 3, 3, 2, 2], [4, 3, 3, 2, 2], [4, 2, 2, 2, 2]]}, {"n": 6, "queens": [2, 4, 1, 3, 5, 0], "region": [[2, 0, 0, 1, 1, 1], [2, 0, 0, 1, 1, 1], [2, 2, 2, 1, 1, 1], [2, 2, 2, 3, 4, 4], [2, 2, 2, 4, 4, 4], [5, 2, 4, 4, 4, 4]]}, {"n": 6, "queens": [3, 0, 2, 4, 1, 5], "region": [[1, 0, 0, 0, 0, 0], [1, 2, 2, 0, 0, 0], [1, 1, 2, 2, 0, 3], [1, 1, 2, 2, 3, 3], [4, 4, 4, 3, 3, 5], [4, 4, 4, 3, 3, 5]]}, {"n": 6, "queens": [5, 2, 4, 1, 3, 0], "region": [[3, 3, 3, 4, 4, 0], [3, 3, 1, 4, 4, 4], [3, 3, 3, 4, 2, 4], [5, 3, 4, 4, 2, 2], [5, 3, 4, 4, 2, 2], [5, 5, 4, 4, 2, 2]]}, {"n": 6, "queens": [5, 1, 4, 2, 0, 3], "region": [[1, 1, 1, 1, 2, 0], [1, 1, 1, 1, 2, 2], [1, 1, 1, 1, 2, 2], [3, 3, 3, 3, 2, 2], [4, 3, 3, 3, 2, 2], [4, 5, 5, 5, 5, 2]]}, {"n": 6, "queens": [0, 5, 2, 4, 1, 3], "region": [[0, 2, 2, 3, 3, 3], [0, 2, 2, 2, 3, 1], [2, 2, 2, 2, 3, 1], [4, 2, 2, 2, 3, 3], [4, 4, 4, 3, 3, 3], [4, 4, 5, 5, 5, 3]]}, {"n": 6, "queens": [5, 1, 4, 2, 0, 3], "region": [[1, 1, 1, 1, 2, 0], [1, 1, 1, 3, 2, 2], [1, 1, 1, 3, 2, 2], [3, 3, 3, 3, 3, 2], [4, 4, 3, 3, 3, 2], [4, 4, 5, 5, 5, 5]]}, {"n": 6, "queens": [0, 4, 1, 3, 5, 2], "region": [[0, 0, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1], [0, 2, 1, 1, 1, 4], [3, 3, 3, 3, 4, 4], [3, 3, 5, 3, 4, 4], [3, 3, 5, 3, 4, 4]]}, {"n": 6, "queens": [1, 3, 0, 4, 2, 5], "region": [[0, 0, 1, 1, 3, 3], [1, 1, 1, 1, 3, 3], [2, 1, 1, 3, 3, 3], [2, 1, 1, 3, 3, 3], [4, 4, 4, 3, 3, 5], [4, 4, 4, 3, 3, 5]]}, {"n": 7, "queens": [1, 4, 2, 0, 6, 3, 5], "region": [[0, 0, 1, 1, 1, 1, 1], [0, 0, 2, 1, 1, 1, 1], [3, 2, 2, 5, 5, 4, 4], [3, 3, 3, 5, 5, 4, 4], [5, 5, 5, 5, 5, 4, 4], [5, 5, 5, 5, 5, 4, 4], [5, 5, 5, 5, 5, 6, 4]]}, {"n": 7, "queens": [4, 6, 3, 0, 2, 5, 1], "region": [[2, 2, 2, 2, 0, 1, 1], [3, 3, 2, 2, 0, 1, 1], [3, 4, 4, 2, 2, 2, 2], [3, 4, 4, 4, 4, 5, 5], [4, 4, 4, 4, 4, 5, 5], [4, 4, 4, 4, 4, 5, 5], [6, 6, 6, 4, 4, 4, 4]]}, {"n": 7, "queens": [4, 6, 2, 5, 1, 3, 0], "region": [[2, 2, 2, 2, 0, 1, 1], [2, 2, 2, 2, 3, 3, 1], [2, 2, 2, 2, 3, 3, 3], [4, 2, 2, 2, 3, 3, 3], [4, 4, 2, 5, 3, 3, 3], [4, 4, 4, 5, 5, 5, 3], [6, 4, 4, 4, 5, 5, 3]]}, {"n": 7, "queens": [5, 0, 4, 1, 3, 6, 2], "region": [[1, 1, 1, 1, 3, 0, 0], [1, 3, 3, 3, 3, 0, 0], [1, 3, 3, 4, 2, 2, 0], [3, 3, 3, 4, 2, 2, 2], [3, 3, 3, 4, 4, 2, 5], [3, 3, 6, 4, 4, 4, 5], [3, 3, 6, 6, 6, 6, 5]]}, {"n": 7, "queens": [0, 2, 4, 1, 5, 3, 6], "region": [[0, 0, 0, 2, 2, 2, 2], [3, 1, 1, 2, 2, 2, 2], [3, 3, 3, 2, 2, 2, 2], [3, 3, 3, 3, 2, 2, 4], [3, 3, 3, 3, 4, 4, 4], [3, 3, 3, 5, 4, 4, 4], [3, 3, 3, 5, 4, 4, 6]]}, {"n": 7, "queens": [6, 2, 5, 1, 4, 0, 3], "region": [[3, 1, 1, 1, 1, 2, 0], [3, 3, 1, 1, 1, 2, 0], [3, 3, 4, 4, 1, 2, 2], [5, 3, 4, 4, 4, 4, 2], [5, 5, 4, 4, 4, 4, 4], [5, 5, 5, 4, 4, 4, 4], [5, 5, 5, 6, 4, 4, 4]]}, {"n": 7, "queens": [6, 4, 2, 0, 3, 1, 5], "region": [[1, 1, 1, 1, 1, 1, 0], [3, 3, 1, 1, 1, 1, 1], [3, 3, 2, 4, 1, 1, 1], [3, 3, 4, 4, 4, 1, 1], [3, 3, 3, 4, 4, 1, 1], [5, 5, 5, 4, 4, 4, 4], [5, 5, 5, 4, 4, 6, 6]]}, {"n": 7, "queens": [4, 6, 3, 1, 5, 2, 0], "region": [[3, 3, 3, 2, 0, 0, 0], [3, 3, 3, 2, 0, 1, 1], [3, 3, 3, 2, 2, 4, 4], [3, 3, 3, 3, 4, 4, 4], [3, 3, 3, 3, 4, 4, 4], [3, 5, 5, 4, 4, 4, 4], [6, 5, 5, 5, 4, 4, 4]]}, {"n": 8, "queens": [6, 2, 0, 3, 1, 4, 7, 5], "region": [[2, 2, 1, 3, 3, 3, 0, 0], [2, 2, 1, 1, 1, 3, 3, 0], [2, 4, 3, 3, 3, 3, 3, 0], [2, 4, 3, 3, 3, 3, 3, 3], [4, 4, 3, 3, 3, 3, 3, 3], [4, 4, 3, 3, 5, 6, 6, 6], [4, 4, 3, 3, 3, 6, 6, 6], [4, 4, 3, 3, 3, 7, 7, 6]]}, {"n": 8, "queens": [0, 2, 4, 1, 6, 3, 5, 7], "region": [[0, 0, 0, 0, 0, 0, 6, 6], [0, 0, 1, 0, 0, 0, 6, 6], [3, 3, 1, 2, 2, 2, 2, 6], [3, 3, 3, 5, 5, 6, 6, 6], [3, 3, 3, 5, 5, 6, 4, 6], [3, 3, 3, 5, 5, 6, 7, 7], [3, 3, 5, 5, 5, 6, 7, 7], [3, 5, 5, 5, 5, 7, 7, 7]]}, {"n": 8, "queens": [0, 3, 1, 5, 7, 4, 2, 6], "region": [[0, 0, 1, 1, 5, 5, 5, 5], [0, 1, 1, 1, 5, 5, 5, 5], [0, 2, 1, 1, 5, 5, 3, 5], [1, 1, 1, 5, 5, 3, 3, 3], [1, 1, 1, 5, 5, 5, 5, 4], [1, 1, 6, 5, 5, 5, 5, 5], [6, 6, 6, 5, 7, 7, 7, 7], [6, 6, 5, 5, 7, 7, 7, 7]]}, {"n": 8, "queens": [6, 4, 7, 5, 1, 3, 0, 2], "region": [[5, 5, 1, 1, 1, 3, 0, 0], [5, 5, 1, 1, 1, 3, 0, 2], [5, 5, 1, 1, 1, 3, 2, 2], [4, 5, 5, 3, 3, 3, 3, 2], [4, 4, 5, 5, 5, 3, 3, 3], [4, 4, 5, 5, 3, 3, 3, 3], [6, 4, 7, 5, 5, 5, 5, 5], [6, 6, 7, 7, 5, 5, 5, 5]]}, {"n": 8, "queens": [2, 6, 0, 4, 1, 3, 5, 7], "region": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1], [2, 0, 0, 0, 3, 3, 1, 1], [2, 4, 0, 0, 3, 3, 1, 1], [2, 4, 4, 0, 3, 3, 3, 6], [4, 4, 4, 5, 6, 6, 6, 6], [4, 4, 4, 6, 6, 6, 6, 6], [6, 6, 6, 6, 6, 6, 6, 7]]}, {"n": 8, "queens": [2, 0, 3, 1, 5, 7, 4, 6], "region": [[1, 0, 0, 0, 4, 4, 4, 4], [1, 0, 2, 2, 4, 4, 4, 4], [3, 3, 2, 2, 4, 4, 4, 4], [3, 3, 3, 4, 4, 4, 4, 4], [3, 4, 4, 4, 4, 4, 4, 5], [6, 6, 6, 4, 4, 4, 4, 5], [6, 6, 6, 6, 6, 6, 6, 6], [6, 6, 6, 6, 6, 6, 7, 7]]}, {"n": 8, "queens": [0, 2, 7, 3, 5, 1, 4, 6], "region": [[0, 0, 1, 1, 4, 4, 4, 2], [1, 1, 1, 1, 4, 4, 4, 2], [1, 1, 1, 4, 4, 4, 4, 2], [5, 5, 5, 3, 4, 4, 4, 2], [5, 5, 4, 4, 4, 4, 4, 4], [5, 5, 6, 6, 6, 4, 4, 4], [5, 5, 6, 6, 6, 6, 4, 4], [6, 6, 6, 6, 6, 6, 7, 7]]}, {"n": 8, "queens": [2, 0, 4, 1, 5, 7, 3, 6], "region": [[1, 1, 0, 2, 2, 2, 2, 2], [1, 1, 1, 2, 2, 2, 2, 2], [3, 3, 2, 2, 2, 4, 4, 4], [3, 3, 6, 2, 4, 4, 4, 4], [3, 6, 6, 6, 6, 4, 4, 4], [6, 6, 6, 6, 4, 4, 4, 5], [6, 6, 6, 6, 4, 4, 4, 5], [6, 6, 6, 6, 4, 4, 7, 7]]}, {"n": 8, "queens": [4, 1, 3, 0, 6, 2, 7, 5], "region": [[3, 1, 2, 0, 0, 0, 4, 4], [3, 1, 2, 2, 0, 0, 4, 4], [3, 1, 1, 2, 4, 4, 4, 4], [3, 3, 5, 5, 4, 4, 4, 4], [5, 5, 5, 4, 4, 4, 4, 4], [5, 5, 5, 6, 6, 6, 6, 4], [5, 5, 5, 6, 6, 6, 6, 6], [5, 5, 5, 5, 6, 7, 6, 6]]}, {"n": 8, "queens": [2, 0, 3, 5, 1, 6, 4, 7], "region": [[1, 0, 0, 2, 2, 2, 2, 5], [1, 0, 0, 2, 2, 2, 3, 5], [4, 4, 4, 2, 2, 3, 3, 5], [4, 4, 4, 3, 3, 3, 5, 5], [4, 4, 4, 6, 6, 5, 5, 5], [4, 6, 6, 6, 6, 5, 5, 7], [6, 6, 6, 6, 6, 6, 6, 7], [6, 6, 6, 6, 6, 6, 6, 7]]}, {"n": 9, "queens": [0, 2, 6, 1, 3, 5, 7, 4, 8], "region": [[0, 1, 1, 3, 2, 2, 2, 2, 2], [3, 3, 1, 3, 2, 2, 2, 2, 2], [3, 3, 3, 3, 2, 2, 2, 2, 2], [3, 3, 3, 3, 5, 2, 2, 2, 2], [3, 3, 4, 4, 5, 5, 2, 2, 2], [5, 5, 5, 5, 5, 5, 6, 6, 6], [5, 5, 5, 5, 7, 5, 6, 6, 6], [5, 5, 5, 7, 7, 5, 6, 6, 6], [5, 5, 5, 7, 7, 5, 6, 6, 8]]}, {"n": 9, "queens": [0, 7, 1, 3, 6, 2, 4, 8, 5], "region": [[0, 2, 3, 3, 3, 3, 4, 1, 4], [0, 2, 3, 3, 3, 4, 4, 1, 4], [2, 2, 3, 3, 3, 4, 4, 1, 4], [5, 5, 3, 3, 4, 4, 4, 4, 4], [5, 5, 5, 5, 6, 4, 4, 4, 4], [5, 5, 5, 5, 6, 4, 4, 7, 4], [5, 5, 6, 6, 6, 6, 4, 7, 7], [5, 5, 6, 6, 6, 6, 6, 7, 7], [6, 6, 6, 6, 6, 8, 7, 7, 7]]}, {"n": 9, "queens": [8, 6, 4, 1, 3, 5, 0, 2, 7], "region": [[1, 1, 1, 1, 1, 1, 1, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 2, 1, 1, 1, 1], [3, 3, 2, 2, 2, 2, 1, 1, 1], [3, 4, 4, 4, 2, 2, 1, 5, 5], [3, 4, 4, 4, 5, 5, 5, 5, 5], [6, 7, 7, 4, 5, 5, 5, 5, 5], [7, 7, 7, 7, 7, 5, 5, 5, 5], [7, 7, 7, 7, 7, 5, 5, 8, 8]]}, {"n": 9, "queens": [0, 2, 6, 1, 3, 5, 7, 4, 8], "region": [[0, 1, 1, 3, 2, 2, 2, 2, 2], [3, 3, 1, 3, 2, 2, 2, 2, 2], [3, 3, 3, 3, 2, 2, 2, 2, 2], [3, 3, 3, 3, 5, 2, 2, 2, 2], [3, 3, 4, 4, 5, 5, 2, 2, 2], [5, 5, 5, 5, 5, 5, 6, 6, 6], [5, 5, 5, 5, 7, 5, 6, 6, 6], [5, 5, 5, 7, 7, 5, 6, 6, 6], [5, 5, 5, 7, 7, 5, 6, 6, 8]]}, {"n": 9, "queens": [0, 7, 1, 3, 6, 2, 4, 8, 5], "region": [[0, 2, 3, 3, 3, 3, 4, 1, 4], [0, 2, 3, 3, 3, 4, 4, 1, 4], [2, 2, 3, 3, 3, 4, 4, 1, 4], [5, 5, 3, 3, 4, 4, 4, 4, 4], [5, 5, 5, 5, 6, 4, 4, 4, 4], [5, 5, 5, 5, 6, 4, 4, 7, 4], [5, 5, 6, 6, 6, 6, 4, 7, 7], [5, 5, 6, 6, 6, 6, 6, 7, 7], [6, 6, 6, 6, 6, 8, 7, 7, 7]]}, {"n": 9, "queens": [8, 6, 4, 1, 3, 5, 0, 2, 7], "region": [[1, 1, 1, 1, 1, 1, 1, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 2, 1, 1, 1, 1], [3, 3, 2, 2, 2, 2, 1, 1, 1], [3, 4, 4, 4, 2, 2, 1, 5, 5], [3, 4, 4, 4, 5, 5, 5, 5, 5], [6, 7, 7, 4, 5, 5, 5, 5, 5], [7, 7, 7, 7, 7, 5, 5, 5, 5], [7, 7, 7, 7, 7, 5, 5, 8, 8]]}];
+
+const REGION_COLORS = ['#f87171','#fb923c','#fbbf24','#a3e635','#34d399','#22d3ee','#60a5fa','#a78bfa','#f472b6','#fca5a5'];
+
+/* ================= STORE ICONS ================= */
+const STORE_ICONS = [
+  { id:'crystal',   icon:'💎', name:'Pırlanta',        price:0,   rarity:'common' },
+  { id:'apple',     icon:'🍎', name:'Elma',             price:200,  rarity:'common' },
+  { id:'ice',       icon:'🧊', name:'Buz Küpü',         price:240,  rarity:'common' },
+  { id:'balloon',   icon:'🎈', name:'Balon',            price:240,  rarity:'common' },
+  { id:'watermelon',icon:'🍉', name:'Karpuz',           price:240,  rarity:'common' },
+  { id:'cherry',    icon:'🍒', name:'Kiraz',            price:240,  rarity:'common' },
+  { id:'cloud',     icon:'☁️', name:'Bulut',            price:240,  rarity:'common' },
+  { id:'sun',       icon:'🌞', name:'Güneş',            price:280,  rarity:'common' },
+  { id:'shell',     icon:'🐚', name:'Deniz Kabuğu',     price:280,  rarity:'common' },
+  { id:'daisy',     icon:'🌼', name:'Papatya',          price:280,  rarity:'common' },
+  { id:'note',      icon:'🎵', name:'Nota',             price:280,  rarity:'common' },
+  { id:'bell',      icon:'🔔', name:'Çan',              price:280,  rarity:'common' },
+  { id:'maple',     icon:'🍁', name:'Akçaağaç',         price:280,  rarity:'common' },
+  { id:'cactus',    icon:'🌵', name:'Kaktüs',           price:280,  rarity:'common' },
+  { id:'sunflower', icon:'🌻', name:'Ayçiçeği',         price:340,  rarity:'common' },
+  { id:'rainbow',   icon:'🌈', name:'Gökkuşağı',        price:340,  rarity:'common' },
+  { id:'palette',   icon:'🎨', name:'Palet',            price:340,  rarity:'common' },
+  { id:'kite',      icon:'🪁', name:'Uçurtma',          price:340,  rarity:'common' },
+  { id:'snow',      icon:'❄️', name:'Kar Tanesi',       price:340,  rarity:'common' },
+  { id:'hibiscus',  icon:'🌺', name:'Hibiskus',         price:340,  rarity:'common' },
+  { id:'star',      icon:'⭐', name:'Yıldız',           price:380,  rarity:'common' },
+  { id:'wave',      icon:'🌊', name:'Dalga',            price:380,  rarity:'common' },
+  { id:'clover',    icon:'🍀', name:'Yonca',            price:440,  rarity:'common' },
+  { id:'torch',     icon:'🔥', name:'Meşale',           price:480,  rarity:'common' },
+  { id:'butterfly', icon:'🦋', name:'Kelebek',          price:520,  rarity:'rare' },
+  { id:'moon',      icon:'🌙', name:'Ay Işığı',         price:580,  rarity:'common' },
+  { id:'bolt',      icon:'⚡', name:'Şimşek',           price:680,  rarity:'rare' },
+  { id:'bee',       icon:'🐝', name:'Arı',              price:680,  rarity:'rare' },
+  { id:'mushroom',  icon:'🍄', name:'Mantar',           price:680,  rarity:'rare' },
+  { id:'ladybug',   icon:'🐞', name:'Uğur Böceği',      price:680,  rarity:'rare' },
+  { id:'turtle',    icon:'🐢', name:'Kaplumbağa',       price:720,  rarity:'rare' },
+  { id:'web',       icon:'🕸️', name:'Örümcek Ağı',      price:720,  rarity:'rare' },
+  { id:'hedgehog',  icon:'🦔', name:'Kirpi',            price:760,  rarity:'rare' },
+  { id:'gem',       icon:'💠', name:'Elmas',            price:760,  rarity:'epic' },
+  { id:'dolphin',   icon:'🐬', name:'Yunus',            price:820,  rarity:'rare' },
+  { id:'owl',       icon:'🦉', name:'Baykuş',           price:820,  rarity:'rare' },
+  { id:'swan',      icon:'🦢', name:'Kuğu',             price:820,  rarity:'rare' },
+  { id:'fox',       icon:'🦊', name:'Tilki',            price:860,  rarity:'rare' },
+  { id:'evileye',   icon:'🧿', name:'Nazar Boncuğu',    price:860,  rarity:'rare' },
+  { id:'octopus',   icon:'🐙', name:'Ahtapot',          price:920,  rarity:'rare' },
+  { id:'peacock',   icon:'🦚', name:'Tavus Kuşu',       price:960, rarity:'rare' },
+  { id:'dragonface',icon:'🐲', name:'Ejder Yüzü',       price:960, rarity:'rare' },
+  { id:'orb',       icon:'🔮', name:'Kehanet Küresi',   price:960, rarity:'rare' },
+  { id:'flame',     icon:'🌟', name:'Süpernova',        price:960, rarity:'epic' },
+  { id:'unicorn',   icon:'🦄', name:'Tek Boynuzlu At',  price:1060, rarity:'rare' },
+  { id:'compass',   icon:'🧭', name:'Pusula',           price:1240, rarity:'epic' },
+  { id:'firework1', icon:'🎇', name:'Kıvılcım Şöleni',  price:1340, rarity:'epic' },
+  { id:'fleur',     icon:'⚜️', name:'Zambak Arması',    price:1340, rarity:'epic' },
+  { id:'trophy',    icon:'🏆', name:'Kupa',             price:1400, rarity:'epic' },
+  { id:'dragon',    icon:'🐉', name:'Ejderha',          price:1440, rarity:'epic' },
+  { id:'firework2', icon:'🎆', name:'Şölen Işıkları',   price:1440, rarity:'epic' },
+  { id:'planet',    icon:'🪐', name:'Gezegen',          price:1440, rarity:'epic' },
+  { id:'shootingstar',icon:'💫', name:'Kayan Yıldız',   price:1440, rarity:'epic' },
+  { id:'ufo',       icon:'🛸', name:'UFO',              price:1480, rarity:'epic' },
+  { id:'galaxy',    icon:'🌌', name:'Samanyolu',        price:1540, rarity:'epic' },
+  { id:'crown',     icon:'👑', name:'Taç',              price:2120, rarity:'legendary' },
+  { id:'eye',       icon:'👁️', name:'Bilgelik Gözü',    price:2300, rarity:'legendary' },
+  { id:'trident',   icon:'🔱', name:'Poseidon Asası',   price:2400, rarity:'legendary' },
+  { id:'eagle',     icon:'🦅', name:'Kartal',           price:2500, rarity:'legendary' },
+  { id:'phoenix',   icon:'💣', name:'Bomba',      price:3080, rarity:'legendary' },
+];
+
+
+function pieceMarkHTML(){
+  const id = (progress.equippedIcon) || 'crystal';
+  const def = STORE_ICONS.find(s=>s.id===id);
+  return `<span class="piece-emoji">${def ? def.icon : '💎'}</span>`;
+}
+
+/* ================= PROGRESS (persisted) ================= */
+const STORAGE_KEY = 'queens_refo_progress_v1';
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const p = JSON.parse(raw);
+      if(!p.achievements) p.achievements = {};
+      if(typeof p.coins !== 'number') p.coins = 0;
+      if(typeof p.luckyStars !== 'number') p.luckyStars = 0;
+      if(typeof p.hintItems !== 'number') p.hintItems = 0;
+      if(typeof p.noHintCount !== 'number') p.noHintCount = 0;
+      if(typeof p.speedCount !== 'number') p.speedCount = 0;
+      if(typeof p.musicTrack !== 'string') p.musicTrack = 'none';
+      if(!Array.isArray(p.ownedIcons) || p.ownedIcons.indexOf('crystal')===-1) p.ownedIcons = ['crystal'].concat((p.ownedIcons||[]).filter(id=>id!=='crystal'));
+      if(!p.equippedIcon) p.equippedIcon = 'crystal';
+      return p;
+    }
+  }catch(e){}
+  return { levels: {}, achievements: {}, coins:0, luckyStars:0, hintItems:0, noHintCount:0, speedCount:0, musicTrack:'none', ownedIcons:['crystal'], equippedIcon:'crystal' }; // levels[idx] = {done:bool, bestTime:sec, stars:n}
+}
+function saveProgress(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }catch(e){}
+}
+let progress = loadProgress();
+
+function fmtTime(sec){
+  if(sec==null) return '--:--';
+  const m = Math.floor(sec/60), s = Math.floor(sec%60);
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function overallStats(){
+  let completed=0, stars=0, best=null, bestIdx=null, worst=null, worstIdx=null, sum=0, timedCount=0;
+  for(const k in progress.levels){
+    const lv = progress.levels[k];
+    if(lv.done){
+      completed++;
+      stars += (lv.stars||0);
+      if(lv.bestTime!=null){
+        sum += lv.bestTime; timedCount++;
+        if(best==null || lv.bestTime<best){ best=lv.bestTime; bestIdx=k; }
+        if(worst==null || lv.bestTime>worst){ worst=lv.bestTime; worstIdx=k; }
+      }
+    }
+  }
+  const avg = timedCount>0 ? sum/timedCount : null;
+  return {completed, stars, best, bestIdx, worst, worstIdx, avg};
+}
+
+/* ================= ACHIEVEMENTS ================= */
+const ACHIEVEMENTS = [
+  { id:'first_win',  icon:'🏆', title:'İlk Zafer',        desc:'İlk bulmacanı tamamla', reward:10 },
+  { id:'streak_5',   icon:'🔥', title:'Seri Galibiyet',    desc:'Menüye dönmeden üst üste 5 bölüm kazan', reward:20 },
+  { id:'speed_10',   icon:'⚡', title:'Şimşek',            desc:'3 bölümü 10 saniyenin altında bitir', reward:10 },
+  { id:'levels_10',  icon:'🔟', title:'Isınma Turu',      desc:'10 bölüm tamamla', reward:20 },
+  { id:'no_hint',    icon:'🧠', title:'Kendi Başına',      desc:'İpucu kullanmadan 15 bölüm tamamla', reward:10 },
+  { id:'levels_20',  icon:'⭐', title:'Yarı Yol',          desc:'20 bölüm tamamla', reward:50 },
+  { id:'levels_30',  icon:'💫', title:'Ustalaşıyorsun',   desc:'30 bölüm tamamla', reward:75 },
+  { id:'levels_40',  icon:'💎', title:'İkon Ustası',    desc:'Tüm 40 bölümü tamamla', reward:100 },
+];
+
+let sessionStreak = 0;
+let lastWinInfo = null;
+let pendingChestAchievements = [];
+
+function unlockedAchievementIds(){
+  return Object.keys(progress.achievements||{}).filter(id=>progress.achievements[id]);
+}
+
+function checkAchievements({ completedCount, hintsUsed, elapsed }){
+  const newly = [];
+  function unlock(id){
+    if(!progress.achievements[id]){
+      progress.achievements[id] = true;
+      newly.push(id);
+    }
+  }
+  if(completedCount>=1) unlock('first_win');
+  if(completedCount>=10) unlock('levels_10');
+  if(completedCount>=20) unlock('levels_20');
+  if(completedCount>=30) unlock('levels_30');
+  if(completedCount>=40) unlock('levels_40');
+  if(hintsUsed===0){
+    progress.noHintCount = (progress.noHintCount||0) + 1;
+    if(progress.noHintCount>=15) unlock('no_hint');
+  }
+  if(elapsed<10){
+    progress.speedCount = (progress.speedCount||0) + 1;
+    if(progress.speedCount>=3) unlock('speed_10');
+  }
+  if(sessionStreak>=5) unlock('streak_5');
+  if(newly.length){
+    saveProgress();
+  }
+  return newly;
+}
+
+function queueAchievementToasts(ids){
+  ids.forEach((id, i)=>{
+    const def = ACHIEVEMENTS.find(a=>a.id===id);
+    if(!def) return;
+    setTimeout(()=>showAchievementToast(def), 1000 + i*900);
+  });
+}
+
+let _audioCtx = null;
+let _noiseBuffer = null;
+function getAudioCtx(){
+  _audioCtx = _audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  if(_audioCtx.state === 'suspended') _audioCtx.resume();
+  return _audioCtx;
+}
+function getNoiseBuffer(ctx){
+  if(_noiseBuffer && _noiseBuffer.sampleRate === ctx.sampleRate) return _noiseBuffer;
+  const len = ctx.sampleRate * 1;
+  const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for(let i=0;i<len;i++) data[i] = Math.random()*2-1;
+  _noiseBuffer = buffer;
+  return buffer;
+}
+// soft, rounded tone: sine core + faint triangle overtone, gentle attack/release, mild lowpass to remove harshness
+function playTone(ctx, freq, t0, dur, peak, opts){
+  opts = opts || {};
+  const lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = opts.brightness || 5200;
+  lp.Q.value = 0.3;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0, t0);
+  gain.gain.linearRampToValueAtTime(peak, t0 + (opts.attack||0.02));
+  gain.gain.exponentialRampToValueAtTime(0.0006, t0+dur);
+  gain.connect(lp); lp.connect(ctx.destination);
+
+  const core = ctx.createOscillator();
+  core.type = 'sine';
+  core.frequency.setValueAtTime(freq, t0);
+  if(opts.pitchTo) core.frequency.exponentialRampToValueAtTime(opts.pitchTo, t0+dur);
+  core.connect(gain);
+  core.start(t0); core.stop(t0+dur+0.05);
+
+  const overtone = ctx.createOscillator();
+  const overtoneGain = ctx.createGain();
+  overtone.type = 'triangle';
+  overtone.frequency.setValueAtTime(freq*(opts.detune||2.003), t0);
+  overtoneGain.gain.value = opts.overtoneMix!=null ? opts.overtoneMix : 0.35;
+  overtone.connect(overtoneGain); overtoneGain.connect(gain);
+  overtone.start(t0); overtone.stop(t0+dur+0.05);
+}
+function playFilteredNoise(ctx, t0, dur, peak, opts){
+  opts = opts || {};
+  const noise = ctx.createBufferSource();
+  noise.buffer = getNoiseBuffer(ctx);
+  const filter = ctx.createBiquadFilter();
+  filter.type = opts.filterType || 'bandpass';
+  filter.Q.value = opts.q!=null ? opts.q : 0.9;
+  filter.frequency.setValueAtTime(opts.freqFrom||1000, t0);
+  if(opts.freqTo) filter.frequency.exponentialRampToValueAtTime(opts.freqTo, t0+dur);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.linearRampToValueAtTime(peak, t0+(opts.attack||0.03));
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+  noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  noise.start(t0); noise.stop(t0+dur+0.02);
+}
+
+/* ---------------- BACKGROUND MUSIC ---------------- */
+const MUSIC_TRACKS = {
+  calm: {
+    tempo: 88, wave:'sine', brightness:3000, peak:0.05, noteDur:1.05,
+    notes: [523.25,null,659.25,null,783.99,null,659.25,null, 587.33,null,698.46,null,880.00,null,698.46,null]
+  },
+  upbeat: {
+    tempo: 128, wave:'triangle', brightness:4600, peak:0.045, noteDur:0.27,
+    notes: [659.25,783.99,880.00,783.99, 659.25,587.33,659.25,783.99, 880.00,987.77,880.00,783.99, 659.25,783.99,659.25,523.25]
+  },
+  retro: {
+    tempo: 140, wave:'square', brightness:3400, peak:0.032, noteDur:0.2,
+    notes: [392.00,392.00,523.25,392.00, 349.23,349.23,440.00,349.23, 392.00,392.00,523.25,392.00, 587.33,523.25,466.16,392.00]
+  }
+};
+
+let musicState = { gain:null, timer:null, playingId:null, stepIndex:0 };
+
+function ensureMusicGraph(){
+  const ctx = getAudioCtx();
+  if(!musicState.gain){
+    musicState.gain = ctx.createGain();
+    musicState.gain.gain.value = 0;
+    musicState.gain.connect(ctx.destination);
+  }
+  return ctx;
+}
+
+function playMusicNote(ctx, freq, t0, dur, peak, wave, brightness){
+  const lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass'; lp.frequency.value = brightness||4000; lp.Q.value = 0.4;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(peak, t0+0.04);
+  g.gain.exponentialRampToValueAtTime(0.0008, t0+dur);
+  g.connect(lp); lp.connect(musicState.gain);
+  const osc = ctx.createOscillator();
+  osc.type = wave||'sine';
+  osc.frequency.setValueAtTime(freq, t0);
+  osc.connect(g);
+  osc.start(t0); osc.stop(t0+dur+0.05);
+}
+
+function scheduleMusicLoop(trackId){
+  const track = MUSIC_TRACKS[trackId];
+  if(!track) return;
+  const ctx = ensureMusicGraph();
+  const beatDur = 60/track.tempo;
+  (function stepLoop(){
+    if(musicState.playingId !== trackId) return;
+    const freq = track.notes[musicState.stepIndex % track.notes.length];
+    if(freq){
+      try{ playMusicNote(ctx, freq, ctx.currentTime+0.03, track.noteDur, track.peak, track.wave, track.brightness); }catch(e){}
+    }
+    musicState.stepIndex++;
+    musicState.timer = setTimeout(stepLoop, beatDur*1000);
+  })();
+}
+
+function stopMusic(){
+  musicState.playingId = null;
+  if(musicState.timer){ clearTimeout(musicState.timer); musicState.timer = null; }
+  if(musicState.gain){
+    try{
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+      musicState.gain.gain.cancelScheduledValues(now);
+      musicState.gain.gain.setValueAtTime(musicState.gain.gain.value, now);
+      musicState.gain.gain.linearRampToValueAtTime(0, now+0.4);
+    }catch(e){}
+  }
+}
+
+function startMusic(trackId){
+  if(trackId==='none' || !MUSIC_TRACKS[trackId]){ stopMusic(); return; }
+  try{
+    const ctx = ensureMusicGraph();
+    musicState.playingId = trackId;
+    musicState.stepIndex = 0;
+    const now = ctx.currentTime;
+    musicState.gain.gain.cancelScheduledValues(now);
+    musicState.gain.gain.setValueAtTime(musicState.gain.gain.value, now);
+    musicState.gain.gain.linearRampToValueAtTime(1, now+0.6);
+    scheduleMusicLoop(trackId);
+  }catch(e){}
+}
+
+function renderMusicOptions(){
+  document.querySelectorAll('.music-option').forEach(el=>{
+    el.classList.toggle('active', el.dataset.track === (progress.musicTrack||'none'));
+  });
+}
+
+function setMusicTrack(trackId){
+  progress.musicTrack = trackId;
+  saveProgress();
+  startMusic(trackId);
+  renderMusicOptions();
+}
+
+document.querySelectorAll('.music-option').forEach(el=>{
+  el.addEventListener('click', ()=> setMusicTrack(el.dataset.track));
+});
+renderMusicOptions();
+
+/* try to resume the chosen track on first user interaction (autoplay policies block silent auto-start) */
+(function bindMusicAutoplayGesture(){
+  const tryResume = ()=>{
+    if(progress.musicTrack && progress.musicTrack!=='none' && musicState.playingId !== progress.musicTrack){
+      startMusic(progress.musicTrack);
+    }
+    document.removeEventListener('pointerdown', tryResume);
+  };
+  document.addEventListener('pointerdown', tryResume, { once:true });
+})();
+
+function playCoinChime(){
+  try{
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+    playTone(ctx, 880, now, 0.4, 0.20, { brightness:6000, overtoneMix:0.3 });
+    playTone(ctx, 1318.51, now+0.09, 0.38, 0.18, { brightness:6500, overtoneMix:0.28 });
+  }catch(e){}
+}
+
+function playStarChime(){
+  try{
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+    const notes = [1046.5, 1396.91, 1760]; // C6 -> F6 -> A6, sparkly twinkle
+    notes.forEach((freq, i)=>{
+      playTone(ctx, freq, now+i*0.075, 0.34, 0.15, { brightness:7500, overtoneMix:0.4, detune:2.006 });
+    });
+  }catch(e){}
+}
+
+function playChestOpenSound(){
+  try{
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+    // soft low give of the lid, rounded (no harsh sawtooth edge)
+    playTone(ctx, 150, now, 0.36, 0.22, { pitchTo:52, brightness:900, overtoneMix:0.15, attack:0.015 });
+    // airy magical whoosh rising underneath, filtered so it stays smooth rather than hissy
+    playFilteredNoise(ctx, now, 0.5, 0.10, { filterType:'bandpass', q:0.7, freqFrom:220, freqTo:1800, attack:0.09 });
+  }catch(e){}
+}
+
+function playChestBurstSound(){
+  try{
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+    // brief bright shimmer at the moment of the burst
+    playFilteredNoise(ctx, now, 0.22, 0.09, { filterType:'highpass', freqFrom:4200, attack:0.008 });
+    // warm ascending arpeggio, gentle sine+triangle blend instead of raw triangle stack
+    const notes = [523.25, 659.25, 784.0, 1046.5, 1318.51]; // C5 E5 G5 C6 E6
+    notes.forEach((freq, i)=>{
+      playTone(ctx, freq, now+0.05+i*0.06, 0.5, 0.14, { brightness:4200, overtoneMix:0.25, detune:2.004 });
+    });
+  }catch(e){}
+}
+
+function showAchievementToast(def){
+  const layer = document.getElementById('toast-layer');
+  const el = document.createElement('div');
+  el.className = 'achv-toast' + (def.reward ? ' has-reward' : '');
+  el.innerHTML = `
+    <div class="t-icon">${def.icon}</div>
+    <div class="t-body">
+      <div class="t-label">BAŞARI KAZANILDI</div>
+      <div class="t-title">${def.title}</div>
+    </div>
+    ${def.reward ? `<div class="t-reward"><span class="coin-dot sm"></span>+${def.reward}</div>` : ''}
+  `;
+  layer.appendChild(el);
+  if(navigator.vibrate) navigator.vibrate(60);
+  if(def.reward){
+    progress.coins = (progress.coins||0) + def.reward;
+    saveProgress();
+    animateCoinCount(progress.coins);
+    playCoinChime();
+  }
+  setTimeout(()=>el.remove(), 3100);
+}
+
+/* ---- sequential full-screen achievement announcement, shown before any chest reward ---- */
+let achvQueue = [];
+let achvAfterAction = null;
+
+function showAchievementModal(ids, afterAction){
+  achvQueue = (ids||[]).slice();
+  achvAfterAction = afterAction || null;
+  if(!achvQueue.length){
+    if(achvAfterAction) achvAfterAction();
+    achvAfterAction = null;
+    return;
+  }
+  document.getElementById('achv-overlay').classList.add('active');
+  renderNextAchv();
+}
+
+function renderNextAchv(){
+  if(!achvQueue.length){
+    document.getElementById('achv-overlay').classList.remove('active');
+    const cb = achvAfterAction;
+    achvAfterAction = null;
+    if(cb) cb();
+    return;
+  }
+  const id = achvQueue.shift();
+  const def = ACHIEVEMENTS.find(a=>a.id===id);
+  if(!def){ renderNextAchv(); return; }
+  document.getElementById('achv-badge-icon').textContent = def.icon;
+  document.getElementById('achv-title-label').textContent = def.title;
+  document.getElementById('achv-desc-label').textContent = def.desc;
+  const rewardEl = document.getElementById('achv-reward-pill');
+  if(def.reward){
+    rewardEl.style.display = 'flex';
+    rewardEl.innerHTML = '<span class="coin-dot md"></span>+'+def.reward;
+    progress.coins = (progress.coins||0) + def.reward;
+    saveProgress();
+    animateCoinCount(progress.coins);
+    playCoinChime();
+  } else {
+    rewardEl.style.display = 'none';
+  }
+  if(navigator.vibrate) navigator.vibrate(60);
+}
+
+function renderAchievements(){
+  const list = document.getElementById('achv-list');
+  list.innerHTML = '';
+  const unlocked = unlockedAchievementIds();
+  const total = ACHIEVEMENTS.length;
+  const pct = Math.round((unlocked.length/total)*100);
+  document.getElementById('achv-progress-pct').textContent = pct+'%';
+  document.getElementById('achv-progress-count').textContent = unlocked.length+' / '+total+' kazanıldı';
+  const fill = document.getElementById('achv-progress-fill');
+  fill.style.width = '0%';
+  requestAnimationFrame(()=>{ fill.style.width = pct+'%'; });
+  ACHIEVEMENTS.forEach(def=>{
+    const isUnlocked = !!progress.achievements[def.id];
+    const row = document.createElement('div');
+    row.className = 'achv-row'+(isUnlocked?' unlocked':'');
+    row.innerHTML = `
+      <div class="achv-icon">${def.icon}</div>
+      <div class="achv-info">
+        <div class="achv-title">${def.title}</div>
+        <div class="achv-desc">${def.desc}</div>
+      </div>
+      ${isUnlocked?'<div class="achv-check">✓</div>':''}
+    `;
+    list.appendChild(row);
+  });
+}
+
+/* ================= STORE ================= */
+const HINT_STAR_COST = 100;
+
+function renderHintStore(){
+  const card = document.getElementById('store-hint-card');
+  if(!card) return;
+  const owned = progress.hintItems||0;
+  const affordable = (progress.luckyStars||0) >= HINT_STAR_COST;
+  card.innerHTML = `
+    <div class="store-hint-icon">💡</div>
+    <div class="store-hint-info">
+      <div class="store-hint-title">Ekstra İpucu</div>
+      <div class="store-hint-desc">Bulmacada kullanabileceğin 1 ekstra ipucu hakkı kazan.</div>
+      <div class="store-hint-owned">Envanterde: ${owned} 💡</div>
+    </div>
+    <button class="store-hint-buy" id="store-hint-buy-btn" ${affordable?'':'disabled'}>
+      <span class="star-ic" style="font-size:13px;">🌟</span>${HINT_STAR_COST}
+    </button>
+  `;
+  const btn = document.getElementById('store-hint-buy-btn');
+  if(btn) btn.addEventListener('click', buyHint);
+}
+
+function buyHint(){
+  if((progress.luckyStars||0) < HINT_STAR_COST){
+    showSimpleToast('Yeterli şans yıldızın yok', 'MAĞAZA', '🌟');
+    return;
+  }
+  progress.luckyStars -= HINT_STAR_COST;
+  progress.hintItems = (progress.hintItems||0) + 1;
+  saveProgress();
+  animateStarCount(progress.luckyStars);
+  renderStore();
+  showSimpleToast('1 İpucu satın alındı!', 'MAĞAZA', '💡');
+}
+
+function renderStore(){
+  const coinNum = document.getElementById('store-coin-num');
+  if(coinNum) coinNum.textContent = progress.coins||0;
+  const starNum = document.getElementById('store-star-num');
+  if(starNum) starNum.textContent = progress.luckyStars||0;
+  renderHintStore();
+  const grid = document.getElementById('store-grid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  STORE_ICONS.forEach(def=>{
+    const owned = progress.ownedIcons.includes(def.id);
+    const equipped = progress.equippedIcon === def.id;
+    const card = document.createElement('div');
+    card.className = 'store-item rarity-'+(def.rarity||'common') + (equipped?' equipped':'') + (!owned?' locked':'');
+    let actionHTML;
+    if(equipped){
+      actionHTML = `<div class="store-item-tag">SEÇİLİ</div>`;
+    } else if(owned){
+      actionHTML = `<button class="store-item-btn store-btn-equip">Kullan</button>`;
+    } else {
+      const affordable = (progress.coins||0) >= def.price;
+      actionHTML = `<button class="store-item-btn store-btn-buy" ${affordable?'':'disabled'}><span class="coin-dot sm"></span>${def.price}</button>`;
+    }
+    card.innerHTML = `
+      ${!owned?'<div class="store-item-lock">🔒</div>':''}
+      <div class="store-item-rarity-dot"></div>
+      <div class="store-item-icon">${def.icon}</div>
+      <div class="store-item-name">${def.name}</div>
+      ${actionHTML}
+    `;
+    if(!owned){
+      const btn = card.querySelector('.store-btn-buy');
+      if(btn) btn.addEventListener('click', (e)=>{ e.stopPropagation(); buyIcon(def); });
+    } else if(!equipped){
+      const btn = card.querySelector('.store-btn-equip');
+      if(btn) btn.addEventListener('click', (e)=>{ e.stopPropagation(); equipIcon(def); });
+    }
+    grid.appendChild(card);
+  });
+}
+
+function updateAvatarIcon(){
+  const el = document.getElementById('hud-avatar-icon');
+  if(!el) return;
+  const def = STORE_ICONS.find(s=>s.id===(progress.equippedIcon||'crystal'));
+  el.textContent = def ? def.icon : '💎';
+}
+
+function buyIcon(def){
+  if((progress.coins||0) < def.price){
+    showSimpleToast('Yeterli paran yok', 'MAĞAZA', '🪙');
+    return;
+  }
+  progress.coins -= def.price;
+  progress.ownedIcons.push(def.id);
+  progress.equippedIcon = def.id;
+  saveProgress();
+  animateCoinCount(progress.coins);
+  updateAvatarIcon();
+  renderStore();
+  showSimpleToast(def.name+' satın alındı!', 'MAĞAZA', def.icon);
+}
+
+function equipIcon(def){
+  progress.equippedIcon = def.id;
+  saveProgress();
+  updateAvatarIcon();
+  renderStore();
+  showSimpleToast(def.name+' seçildi', 'MAĞAZA', def.icon);
+}
+
+function firstIncompleteLevel(){
+  for(let i=0;i<LEVELS.length;i++){
+    const lv = progress.levels[i];
+    if(!lv || !lv.done) return i;
+  }
+  return LEVELS.length-1;
+}
+
+function isLevelUnlocked(idx){
+  if(idx===0) return true;
+  const prev = progress.levels[idx-1];
+  return !!(prev && prev.done);
+}
+
+/* ================= SCREEN NAV ================= */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function openModal(id){ document.getElementById(id).classList.add('active'); }
+function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+document.querySelectorAll('[data-close]').forEach(btn=>{
+  btn.addEventListener('click', ()=>closeModal(btn.dataset.close));
+});
+
+let _lastCoinDisplayed = null;
+function animateCoinCount(newVal){
+  const num = document.getElementById('hud-coin-num');
+  const badge = document.getElementById('hud-coin-badge');
+  if(!num) return;
+  const start = _lastCoinDisplayed==null ? newVal : _lastCoinDisplayed;
+  _lastCoinDisplayed = newVal;
+  if(start === newVal){ num.textContent = newVal; return; }
+  const dur = 700, t0 = performance.now();
+  function step(t){
+    const p = Math.min(1, (t-t0)/dur);
+    num.textContent = Math.round(start + (newVal-start)*p);
+    if(p<1) requestAnimationFrame(step);
+    else num.textContent = newVal;
+  }
+  requestAnimationFrame(step);
+  if(badge){
+    badge.classList.remove('coin-bump');
+    void badge.offsetWidth;
+    badge.classList.add('coin-bump');
+  }
+}
+
+let _lastStarDisplayed = null;
+function animateStarCount(newVal){
+  const num = document.getElementById('hud-star-num');
+  const badge = document.getElementById('hud-star-badge');
+  if(!num) return;
+  const start = _lastStarDisplayed==null ? newVal : _lastStarDisplayed;
+  _lastStarDisplayed = newVal;
+  if(start === newVal){ num.textContent = newVal; return; }
+  const dur = 700, t0 = performance.now();
+  function step(t){
+    const p = Math.min(1, (t-t0)/dur);
+    num.textContent = Math.round(start + (newVal-start)*p);
+    if(p<1) requestAnimationFrame(step);
+    else num.textContent = newVal;
+  }
+  requestAnimationFrame(step);
+  if(badge){
+    badge.classList.remove('star-bump');
+    void badge.offsetWidth;
+    badge.classList.add('star-bump');
+  }
+}
+
+function renderHome(){
+  const st = overallStats();
+  document.getElementById('stat-completed').textContent = st.completed+'/'+LEVELS.length;
+  document.getElementById('stat-stars').textContent = st.stars;
+  document.getElementById('stat-best-time').textContent = fmtTime(st.best);
+  document.getElementById('stat-best-level').textContent = st.bestIdx!=null ? 'Bölüm '+(Number(st.bestIdx)+1) : 'Henüz yok';
+  document.getElementById('stat-worst-time').textContent = fmtTime(st.worst);
+  document.getElementById('stat-worst-level').textContent = st.worstIdx!=null ? 'Bölüm '+(Number(st.worstIdx)+1) : 'Henüz yok';
+  document.getElementById('stat-avg-time').textContent = fmtTime(st.avg);
+  animateCoinCount(progress.coins||0);
+  animateStarCount(progress.luckyStars||0);
+  updateAvatarIcon();
+  const nextIdx = firstIncompleteLevel();
+  document.getElementById('continue-label').textContent = 'Bölüm '+(nextIdx+1);
+
+  // player HUD: level derived from completed levels, xp bar = overall progress
+  const overallPct = Math.round((st.completed/LEVELS.length)*100);
+  document.getElementById('hud-level-label').textContent = 'Seviye '+(st.completed+1);
+  document.getElementById('hud-xp-fill').style.width = overallPct+'%';
+
+  // level progress card
+  const curLevelNum = nextIdx+1;
+  const nextLevelNum = Math.min(nextIdx+2, LEVELS.length);
+  document.getElementById('home-level-title').textContent = 'BÖLÜM '+curLevelNum;
+  document.getElementById('home-level-pct').textContent = overallPct+'%';
+  document.getElementById('home-level-next-label').textContent =
+    (nextIdx < LEVELS.length-1) ? ('Sonraki Bölüm: '+nextLevelNum) : 'Tüm bölümler tamamlandı!';
+  const dotsWrap = document.getElementById('home-level-dots');
+  dotsWrap.innerHTML='';
+  const dotCount = 10;
+  const filledDots = Math.round((overallPct/100)*dotCount);
+  for(let i=0;i<dotCount;i++){
+    const d = document.createElement('div');
+    d.className = 'dot'+(i<filledDots?' filled':'');
+    dotsWrap.appendChild(d);
+  }
+}
+
+function showSimpleToast(title, sub, icon){
+  const layer = document.getElementById('toast-layer');
+  const el = document.createElement('div');
+  el.className = 'achv-toast';
+  el.innerHTML = `
+    <div class="t-icon">${icon}</div>
+    <div>
+      <div class="t-label">${sub}</div>
+      <div class="t-title">${title}</div>
+    </div>
+  `;
+  layer.appendChild(el);
+  if(navigator.vibrate) navigator.vibrate(40);
+  setTimeout(()=>el.remove(), 2800);
+}
+
+function renderLevelGrid(){
+  const grid = document.getElementById('level-grid');
+  grid.innerHTML='';
+  const st = overallStats();
+  document.getElementById('levels-progress-label').textContent = st.completed+' / '+LEVELS.length+' tamamlandı';
+  LEVELS.forEach((lvl, idx)=>{
+    const unlocked = isLevelUnlocked(idx);
+    const data = progress.levels[idx];
+    const done = !!(data && data.done);
+    const row = document.createElement('div');
+    row.className = 'level-row'+(unlocked?'':' locked')+(done?' done':'');
+    const resultHtml = !unlocked
+      ? `<span class="lock-ic">🔒</span>`
+      : done
+        ? `<div class="lvl-result">
+             <div class="lvl-time">${fmtTime(data.bestTime)}</div>
+             <div class="lvl-stars">${'★'.repeat(data.stars||0)}${'☆'.repeat(3-(data.stars||0))}</div>
+           </div>`
+        : `<div class="lvl-result"><div class="lvl-time empty">Oynanmadı</div></div>`;
+    row.innerHTML = `
+      <div class="lvl-badge">${idx+1}</div>
+      <div class="lvl-info">
+        <div class="lvl-title">Bölüm ${idx+1}</div>
+        <div class="lvl-size">${lvl.n}×${lvl.n} bulmaca</div>
+      </div>
+      ${resultHtml}
+    `;
+    if(unlocked){
+      row.addEventListener('click', ()=>startLevel(idx));
+      attachRipple(row);
+    }
+    grid.appendChild(row);
+  });
+}
+
+/* ================= GAME STATE ================= */
+let game = null; // current game session
+
+function startLevel(idx){
+  cancelTutorialUI();
+  const lvl = LEVELS[idx];
+  const n = lvl.n;
+  game = {
+    idx, n,
+    region: lvl.region,
+    queens: lvl.queens,
+    board: Array(n*n).fill(0), // 0 empty, 1 X, 2 queen
+    history: [],
+    hintsUsed: 0,
+    hintsMax: 3,
+    startTime: Date.now(),
+    timerInterval: null,
+    finished: false
+  };
+  document.getElementById('game-level-label').textContent = 'Bölüm '+(idx+1)+' · '+n+'×'+n;
+  updateHintCountDisplay();
+  document.getElementById('hint-msg').textContent = 'Tek dokunuş: ✕  ·  Çift dokunuş: İkon';
+  buildBoardDOM();
+  showScreen('screen-game');
+  if(idx===0 && !progress.tutorialDone){
+    setTimeout(()=>maybeStartTutorial(), 80);
+  } else {
+    startTimer();
+  }
+}
+
+/* ================= TUTORIAL (Level 1 walkthrough) ================= */
+let tutorial = null;
+
+function maybeStartTutorial(){
+  if(game.idx!==0 || progress.tutorialDone){ startTimer(); return; }
+  const n = game.n;
+  const qCol = game.queens[0];
+  const qIdx = qCol; // row 0
+  const neighborCandidates = [[1,qCol+1],[1,qCol-1],[0,qCol+1],[0,qCol-1],[1,qCol]];
+  let neighborIdx = qIdx;
+  for(const [r,c] of neighborCandidates){
+    if(r>=0 && r<n && c>=0 && c<n){ neighborIdx = r*n+c; break; }
+  }
+
+  tutorial = {
+    stepIdx: 0,
+    steps: [
+      { type:'center',
+        text:'ICONS bulmacasına hoş geldin! Amacın: her satıra, her sütuna ve her renkli bölgeye tam olarak bir ikon yerleştirmek.',
+        button:'Başlayalım →' },
+      { type:'action', target:qIdx, state:1,
+        text:'Işıklı hücreye bir kez dokun. Tek dokunuş ✕ işareti koyar — yani "buraya ikon olamaz" notu.' },
+      { type:'action', target:qIdx, state:2,
+        text:'Harika! Şimdi aynı hücreye bir daha dokun. Bu kez ikon yerleşecek.' },
+      { type:'point', target:neighborIdx,
+        text:'İki ikon aynı satırda, sütunda, bölgede ya da çapraz komşu hücrede olamaz. Bu yüzden buraya başka bir ikon koyamazsın.',
+        button:'Anladım →' },
+      { type:'center',
+        text:'Şimdi sıra sende! Kalan hücreleri sen tamamla. Takılırsan 💡 İpucu butonunu kullanabilirsin.',
+        button:'Oyuna Başla ▶' }
+    ]
+  };
+  document.getElementById('tutorial-overlay').classList.add('active');
+  document.querySelector('.toolbar').classList.add('tut-locked');
+  renderTutorialStep();
+}
+
+function renderTutorialStep(){
+  const step = tutorial.steps[tutorial.stepIdx];
+  const tooltip = document.getElementById('tutorial-tooltip');
+  const textEl = document.getElementById('tutorial-text');
+  const stepLabel = document.getElementById('tutorial-step-label');
+  const btn = document.getElementById('tutorial-next');
+  const spotlight = document.getElementById('tutorial-spotlight');
+
+  textEl.textContent = step.text;
+  stepLabel.textContent = 'ADIM '+(tutorial.stepIdx+1)+'/'+tutorial.steps.length;
+  if(step.button){ btn.style.display='block'; btn.textContent = step.button; }
+  else { btn.style.display='none'; }
+
+  tooltip.classList.remove('visible');
+
+  if(step.type==='center'){
+    spotlight.classList.remove('on');
+    tooltip.classList.add('center');
+    tooltip.style.left = '';
+    tooltip.style.top = '';
+    requestAnimationFrame(()=>tooltip.classList.add('visible'));
+  } else {
+    tooltip.classList.remove('center');
+    positionTutorialAround(step.target, tooltip, spotlight);
+  }
+}
+
+function positionTutorialAround(idx, tooltip, spotlight){
+  const cellEl = document.getElementById('board').children[idx];
+  if(!cellEl) return;
+  const rect = cellEl.getBoundingClientRect();
+  const pad = 4;
+  spotlight.style.left = (rect.left-pad)+'px';
+  spotlight.style.top = (rect.top-pad)+'px';
+  spotlight.style.width = (rect.width+pad*2)+'px';
+  spotlight.style.height = (rect.height+pad*2)+'px';
+  spotlight.classList.add('on');
+
+  requestAnimationFrame(()=>{
+    const tw = tooltip.offsetWidth || 270, th = tooltip.offsetHeight || 120;
+    let left = rect.left + rect.width/2 - tw/2;
+    left = Math.max(12, Math.min(left, window.innerWidth-tw-12));
+    let top = rect.bottom + 18;
+    if(top + th > window.innerHeight - 12){ top = rect.top - th - 18; }
+    if(top < 12) top = 12;
+    tooltip.style.left = left+'px';
+    tooltip.style.top = top+'px';
+    tooltip.classList.add('visible');
+  });
+}
+
+function advanceTutorial(){
+  if(!tutorial) return;
+  tutorial.stepIdx++;
+  if(tutorial.stepIdx >= tutorial.steps.length){
+    endTutorial();
+  } else {
+    renderTutorialStep();
+  }
+}
+
+function endTutorial(){
+  document.getElementById('tutorial-overlay').classList.remove('active');
+  document.querySelector('.toolbar').classList.remove('tut-locked');
+  progress.tutorialDone = true;
+  saveProgress();
+  tutorial = null;
+  game.startTime = Date.now();
+  startTimer();
+}
+
+function cancelTutorialUI(){
+  document.getElementById('tutorial-overlay').classList.remove('active');
+  const toolbar = document.querySelector('.toolbar');
+  if(toolbar) toolbar.classList.remove('tut-locked');
+  tutorial = null;
+}
+
+function checkTutorialProgress(idx){
+  if(!tutorial) return;
+  const step = tutorial.steps[tutorial.stepIdx];
+  if(step.type==='action' && idx===step.target && game.board[idx]===step.state){
+    setTimeout(()=>advanceTutorial(), 450);
+  }
+}
+
+document.getElementById('tutorial-next').addEventListener('click', advanceTutorial);
+window.addEventListener('resize', ()=>{
+  if(tutorial){
+    const step = tutorial.steps[tutorial.stepIdx];
+    if(step.type!=='center'){
+      positionTutorialAround(step.target, document.getElementById('tutorial-tooltip'), document.getElementById('tutorial-spotlight'));
+    }
+  }
+});
+
+function startTimer(){
+  clearInterval(game.timerInterval);
+  updateTimerDisplay();
+  game.timerInterval = setInterval(updateTimerDisplay, 1000);
+}
+function updateTimerDisplay(){
+  if(!game || game.finished) return;
+  const sec = (Date.now()-game.startTime)/1000;
+  document.getElementById('game-timer').textContent = fmtTime(sec);
+}
+
+function buildBoardDOM(){
+  const n = game.n;
+  const boardEl = document.getElementById('board');
+  boardEl.innerHTML='';
+  boardEl.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+  boardEl.style.gridTemplateRows = `repeat(${n}, 1fr)`;
+  for(let r=0;r<n;r++){
+    for(let c=0;c<n;c++){
+      const idx = r*n+c;
+      const div = document.createElement('div');
+      div.className='cell';
+      div.dataset.idx = idx;
+      const regionId = game.region[r][c];
+      div.style.background = REGION_COLORS[regionId % REGION_COLORS.length];
+      const mark = document.createElement('span');
+      mark.className='mark';
+      div.appendChild(mark);
+      div.addEventListener('click', ()=>onCellTap(idx));
+      boardEl.appendChild(div);
+    }
+  }
+  renderBoard();
+}
+
+function onCellTap(idx){
+  if(!game || game.finished) return;
+  const prev = game.board[idx];
+  const next = (prev+1)%3;
+  game.history.push({idx, prev});
+  game.board[idx] = next;
+  renderBoard(idx);
+  checkTutorialProgress(idx);
+  checkWin();
+}
+
+function computeConflicts(){
+  const n = game.n;
+  const conflict = Array(n*n).fill(false);
+  const queenCells = [];
+  for(let i=0;i<n*n;i++) if(game.board[i]===2) queenCells.push(i);
+  for(let a=0;a<queenCells.length;a++){
+    for(let b=a+1;b<queenCells.length;b++){
+      const i1=queenCells[a], i2=queenCells[b];
+      const r1=Math.floor(i1/n), c1=i1%n, r2=Math.floor(i2/n), c2=i2%n;
+      const sameRow = r1===r2, sameCol = c1===c2;
+      const sameRegion = game.region[r1][c1]===game.region[r2][c2];
+      const touching = Math.abs(r1-r2)<=1 && Math.abs(c1-c2)<=1;
+      if(sameRow||sameCol||sameRegion||touching){
+        conflict[i1]=true; conflict[i2]=true;
+      }
+    }
+  }
+  return conflict;
+}
+
+function renderBoard(justChangedIdx, isHint){
+  const n = game.n;
+  const conflicts = computeConflicts();
+  const cells = document.getElementById('board').children;
+  for(let i=0;i<n*n;i++){
+    const cell = cells[i];
+    const state = game.board[i];
+    cell.classList.remove('mark-x','mark-queen','conflict','pop-queen','pop-x','hint-glow');
+    const mark = cell.querySelector('.mark');
+    if(state===1){ cell.classList.add('mark-x'); mark.textContent='✕'; }
+    else if(state===2){ cell.classList.add('mark-queen'); mark.innerHTML=pieceMarkHTML(); }
+    else { mark.textContent=''; }
+    if(conflicts[i]) cell.classList.add('conflict');
+  }
+  if(justChangedIdx!=null){
+    const cell = cells[justChangedIdx];
+    const state = game.board[justChangedIdx];
+    if(state===2){
+      void cell.offsetWidth;
+      cell.classList.add(isHint ? 'hint-glow' : 'pop-queen');
+    }
+    else if(state===1){ void cell.offsetWidth; cell.classList.add('pop-x'); }
+  }
+}
+
+function checkWin(){
+  const n = game.n;
+  let queenCount=0;
+  for(let i=0;i<n*n;i++) if(game.board[i]===2) queenCount++;
+  if(queenCount!==n) return;
+  const conflicts = computeConflicts();
+  if(conflicts.some(c=>c)) return;
+  // won!
+  game.finished = true;
+  clearInterval(game.timerInterval);
+  const elapsed = (Date.now()-game.startTime)/1000;
+  const stars = game.hintsUsed===0 ? 3 : (game.hintsUsed===1 ? 2 : 1);
+  const prevData = progress.levels[game.idx];
+  const bestTime = (prevData && prevData.bestTime!=null) ? Math.min(prevData.bestTime, elapsed) : elapsed;
+  const bestStars = Math.max(stars, prevData?prevData.stars||0:0);
+  progress.levels[game.idx] = { done:true, bestTime, stars:bestStars };
+  const coinsEarned = 15 + stars*5;
+  progress.coins = (progress.coins||0) + coinsEarned;
+  saveProgress();
+  sessionStreak++;
+  pendingChestAchievements = checkAchievements({
+    completedCount: overallStats().completed,
+    hintsUsed: game.hintsUsed,
+    elapsed
+  });
+
+  const starsEl = document.getElementById('win-stars');
+  document.getElementById('win-level-label').textContent = 'Bölüm '+(game.idx+1);
+  lastWinInfo = { level: game.idx+1, time: elapsed, stars: stars, coins: coinsEarned };
+  starsEl.innerHTML = '';
+  for(let i=0;i<3;i++){
+    const s = document.createElement('span');
+    s.textContent = i<stars ? '★' : '☆';
+    s.style.animationDelay = (i*0.12)+'s';
+    starsEl.appendChild(s);
+  }
+  document.getElementById('win-coins-num').textContent = '+'+coinsEarned;
+  const equippedDef = STORE_ICONS.find(s=>s.id===(progress.equippedIcon||'crystal'));
+  document.getElementById('win-crown-icon').textContent = equippedDef ? equippedDef.icon : '💎';
+  document.getElementById('win-time').textContent = fmtTime(elapsed);
+  document.getElementById('win-hints').textContent = game.hintsUsed;
+  document.getElementById('win-best').textContent = fmtTime(bestTime);
+  const nextBtn = document.getElementById('win-next');
+  nextBtn.style.display = (game.idx < LEVELS.length-1) ? 'flex' : 'none';
+
+  playVictorySequence();
+}
+
+/* ---------- VICTORY CELEBRATION SEQUENCE ---------- */
+function playVictorySequence(){
+  const wrap = document.querySelector('.board-wrap');
+  const boardEl = document.getElementById('board');
+
+  // 1. camera zoom on the board
+  wrap.classList.add('victory-zoom');
+
+  // 2. every placed queen glows
+  boardEl.querySelectorAll('.cell.mark-queen').forEach((cell, i)=>{
+    setTimeout(()=>cell.classList.add('queen-glow'), i*35);
+  });
+
+  // 3. light sweep shimmer across the board
+  const shimmer = document.createElement('div');
+  shimmer.className = 'board-shimmer';
+  wrap.appendChild(shimmer);
+  setTimeout(()=>shimmer.remove(), 1100);
+
+  // 4. haptic buzz
+  if(navigator.vibrate) navigator.vibrate([40,30,40,30,90]);
+
+  // 5. victory chime
+  playVictoryChime();
+
+  // 6. confetti bursts + popup after the camera move settles
+  setTimeout(()=>fireConfetti(), 250);
+  setTimeout(()=>{
+    wrap.classList.remove('victory-zoom');
+    boardEl.querySelectorAll('.queen-glow').forEach(c=>c.classList.remove('queen-glow'));
+    openModal('modal-win');
+    fireConfetti();
+  }, 900);
+}
+
+let _actx = null;
+function playVictoryChime(){
+  try{
+    _actx = _actx || new (window.AudioContext||window.webkitAudioContext)();
+    const now = _actx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+    notes.forEach((freq, i)=>{
+      const t = now + i*0.11;
+      const osc = _actx.createOscillator();
+      const gain = _actx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.16, t+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t+0.5);
+      osc.connect(gain).connect(_actx.destination);
+      osc.start(t);
+      osc.stop(t+0.5);
+    });
+  }catch(e){ /* audio not available, fail silently */ }
+}
+
+/* ---------- CONFETTI BURST ---------- */
+function fireConfetti(){
+  let layer = document.getElementById('confetti-layer');
+  if(!layer){
+    layer = document.createElement('div');
+    layer.id = 'confetti-layer';
+    document.body.appendChild(layer);
+  }
+  const colors = ['#ffcb57','#8b7cff','#39d3f0','#f472b6','#4be3a3','#fb923c'];
+  const count = 70;
+  for(let i=0;i<count;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    const size = 5 + Math.random()*7;
+    p.style.width = size+'px';
+    p.style.height = (size*0.4 + Math.random()*size*0.6)+'px';
+    p.style.left = Math.random()*100+'vw';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.setProperty('--rot', (Math.random()*720-360)+'deg');
+    const dur = 2.2 + Math.random()*1.6;
+    p.style.animationDuration = dur+'s';
+    p.style.animationDelay = (Math.random()*0.3)+'s';
+    layer.appendChild(p);
+    setTimeout(()=>p.remove(), (dur+0.5)*1000);
+  }
+}
+
+/* ---------- BUTTON RIPPLE ---------- */
+function attachRipple(el){
+  el.addEventListener('click', function(e){
+    const rect = el.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    const size = Math.max(rect.width, rect.height) * 1.4;
+    ripple.style.width = ripple.style.height = size+'px';
+    const x = (e.clientX!=null ? e.clientX-rect.left : rect.width/2) - size/2;
+    const y = (e.clientY!=null ? e.clientY-rect.top : rect.height/2) - size/2;
+    ripple.style.left = x+'px';
+    ripple.style.top = y+'px';
+    el.appendChild(ripple);
+    setTimeout(()=>ripple.remove(), 520);
+  });
+}
+document.querySelectorAll('.tool-btn, .icon-btn, .btn').forEach(attachRipple);
+
+/* ---- toolbar actions ---- */
+document.getElementById('btn-undo').addEventListener('click', ()=>{
+  if(!game || game.finished || game.history.length===0) return;
+  const last = game.history.pop();
+  game.board[last.idx] = last.prev;
+  renderBoard(last.idx);
+});
+document.getElementById('btn-reset').addEventListener('click', ()=>{
+  if(!game || game.finished) return;
+  game.board = Array(game.n*game.n).fill(0);
+  game.history = [];
+  renderBoard();
+});
+document.getElementById('btn-restart-inline').addEventListener('click', (e)=>{
+  if(!game) return;
+  e.currentTarget.classList.remove('spin-once');
+  void e.currentTarget.offsetWidth;
+  e.currentTarget.classList.add('spin-once');
+  startLevel(game.idx);
+});
+function updateHintCountDisplay(){
+  if(!game) return;
+  const remaining = Math.max(0, game.hintsMax - game.hintsUsed);
+  const extra = progress.hintItems||0;
+  document.getElementById('hint-count').textContent = extra>0 ? (remaining+'+'+extra) : remaining;
+}
+
+document.getElementById('btn-hint').addEventListener('click', ()=>{
+  if(!game || game.finished) return;
+  let usedFromInventory = false;
+  if(game.hintsUsed >= game.hintsMax){
+    if((progress.hintItems||0) > 0){
+      progress.hintItems--;
+      game.hintsMax++;
+      saveProgress();
+      usedFromInventory = true;
+    } else {
+      document.getElementById('hint-msg').textContent = 'İpucu hakkın kalmadı. Mağazadan satın alabilirsin.';
+      return;
+    }
+  }
+  const n = game.n;
+  // find a solution-queen cell not yet correctly a queen
+  let target = -1;
+  for(let r=0;r<n;r++){
+    const c = game.queens[r];
+    const idx = r*n+c;
+    if(game.board[idx]!==2){ target = idx; break; }
+  }
+  if(target===-1){
+    document.getElementById('hint-msg').textContent = 'Zaten doğru yoldasın!';
+    if(usedFromInventory){ progress.hintItems++; game.hintsMax--; saveProgress(); }
+    return;
+  }
+  game.history.push({idx:target, prev:game.board[target]});
+  game.board[target] = 2;
+  game.hintsUsed++;
+  updateHintCountDisplay();
+  document.getElementById('hint-msg').textContent = usedFromInventory
+    ? 'Envanterden ipucu kullanıldı! ('+(progress.hintItems||0)+' kaldı)'
+    : 'İpucu kullanıldı: bir ikon yerleştirildi.';
+  renderBoard(target, true);
+  checkWin();
+});
+
+/* ---- navigation ---- */
+document.getElementById('btn-play').addEventListener('click', ()=>{
+  startLevel(firstIncompleteLevel());
+});
+document.getElementById('btn-levels').addEventListener('click', ()=>{
+  renderLevelGrid();
+  showScreen('screen-levels');
+});
+document.getElementById('btn-levels-dock').addEventListener('click', ()=>{
+  renderLevelGrid();
+  showScreen('screen-levels');
+});
+document.getElementById('btn-howto').addEventListener('click', ()=>openModal('modal-howto'));
+
+/* ---- daily reward (cosmetic) ---- */
+const DAILY_KEY = 'queens_refo_daily_v1';
+function todayStr(){
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function isDailyClaimed(){
+  try{ return localStorage.getItem(DAILY_KEY) === todayStr(); }catch(e){ return false; }
+}
+let pendingBonusChest = false;
+let chestBusy = false;
+let chestAfterAction = null;
+
+function chestProgressFrac(){
+  const idx = (typeof game!=='undefined' && game && typeof game.idx==='number') ? game.idx : 0;
+  return Math.min(1, Math.max(0, idx / Math.max(1, LEVELS.length-1)));
+}
+
+function getChestWeights(){
+  const f = chestProgressFrac();
+  return {
+    common:    Math.max(14, 60 - f*44),
+    rare:      28 + f*8,
+    epic:      10 + f*20,
+    legendary: 2 + f*16,
+  };
+}
+
+function pickChestIcon(){
+  const pool = STORE_ICONS.filter(s=>!progress.ownedIcons.includes(s.id));
+  if(!pool.length) return null;
+  const weights = getChestWeights();
+  const total = pool.reduce((sum,s)=>sum+(weights[s.rarity]||10), 0);
+  let r = Math.random()*total;
+  for(const s of pool){
+    r -= (weights[s.rarity]||10);
+    if(r<=0) return s;
+  }
+  return pool[pool.length-1];
+}
+
+function buildChestRewards(){
+  const f = chestProgressFrac();
+  const isFirstLevel = (typeof game!=='undefined' && game && game.idx===0);
+  const cards = [];
+
+  // Altın: tüm altın kaynakları tek bir karta toplanır — asla 2 ayrı altın kartı çıkmaz
+  let coinAmt = Math.round(40 + f*90 + Math.random()*(50 + f*60));
+
+  // İkinci kaynak: ikon ya da ekstra altın (ihtimale bağlı). Ekstra altın ayrı kart açmaz, mevcut altına eklenir
+  const iconChance = isFirstLevel ? 0 : Math.min(0.4, 0.08 + f*0.32);
+  const iconDef = (Math.random() < iconChance) ? pickChestIcon() : null;
+  if(iconDef){
+    cards.push({ type:'icon', title:iconDef.name, sub:'Yeni İkon!', icon:iconDef.icon, def:iconDef });
+  } else if(Math.random() < 0.75){
+    coinAmt += Math.round(30 + f*45 + Math.random()*30);
+  }
+
+  // Bonus: sandık ya da ekstra altın (ihtimale bağlı). Ekstra altın yine aynı karta eklenir
+  const bonusRoll = Math.random();
+  if(bonusRoll < 0.15 + f*0.1){
+    cards.push({ type:'chest', title:'Bonus!', sub:'Sandık', icon:'🎁' });
+  } else if(bonusRoll < 0.55 + f*0.1){
+    coinAmt += Math.round(15 + f*35 + Math.random()*15);
+  }
+
+  cards.unshift({ type:'coin', title:'+'+coinAmt, sub:'Altın', amount:coinAmt, icon:'coin' });
+
+  // Şans yıldızı (bazen çıkmayabilir)
+  if(Math.random() < 0.65){
+    const starAmt = Math.round(20 + f*50 + Math.random()*30);
+    cards.push({ type:'star', title:'+'+starAmt, sub:'Şans Yıldızı', amount:starAmt, icon:'⭐' });
+  }
+
+  return cards;
+}
+
+function applyChestCard(card){
+  if(card.type==='coin'){
+    progress.coins = (progress.coins||0) + card.amount;
+    saveProgress();
+    animateCoinCount(progress.coins);
+    playCoinChime();
+  } else if(card.type==='star'){
+    progress.luckyStars = (progress.luckyStars||0) + card.amount;
+    saveProgress();
+    animateStarCount(progress.luckyStars);
+    playStarChime();
+  } else if(card.type==='icon'){
+    progress.ownedIcons.push(card.def.id);
+    saveProgress();
+    playCoinChime();
+  } else if(card.type==='chest'){
+    pendingBonusChest = true;
+    playCoinChime();
+  }
+  if(navigator.vibrate) navigator.vibrate(40);
+}
+
+function spawnChestSparkles(count){
+  const stage = document.getElementById('chest-stage');
+  const glyphs = ['✨','✨','🪙','⭐'];
+  for(let i=0;i<count;i++){
+    const s = document.createElement('span');
+    s.className = 'chest-spark';
+    s.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    const ang = Math.random()*360;
+    const dist = 40 + Math.random()*55;
+    s.style.setProperty('--ang', ang+'deg');
+    s.style.setProperty('--dist', dist+'px');
+    stage.appendChild(s);
+    setTimeout(()=>s.remove(), 900);
+  }
+}
+
+let chestIdleTimer = null;
+function spawnIdleSpark(){
+  const box = document.getElementById('chest-box');
+  if(!box) return;
+  const s = document.createElement('span');
+  s.className = 'chest-idle-spark';
+  s.textContent = Math.random() < 0.5 ? '✨' : '·';
+  s.style.left = (30 + Math.random()*110) + 'px';
+  s.style.top = (10 + Math.random()*40) + 'px';
+  box.appendChild(s);
+  setTimeout(()=>s.remove(), 1800);
+}
+
+function resetChestStage(){
+  const stage = document.getElementById('chest-stage');
+  const box = document.getElementById('chest-box');
+  const lid = document.getElementById('chest-lid');
+  const lock = document.getElementById('chest-lock');
+  stage.classList.remove('leaking');
+  box.classList.remove('shaking');
+  lid.classList.remove('opening');
+  lock.classList.remove('bursting');
+  box.style.display = '';
+  lid.style.opacity = '';
+  stage.style.display = 'flex';
+  document.getElementById('chest-tap-hint').style.display = 'block';
+  document.getElementById('chest-cards').style.display = 'none';
+  document.getElementById('chest-cards').innerHTML = '';
+  document.getElementById('chest-continue').style.display = 'none';
+  document.getElementById('chest-sub').textContent = 'Kazandığın ödül seni bekliyor';
+  chestBusy = false;
+  if(chestIdleTimer) clearInterval(chestIdleTimer);
+  chestIdleTimer = setInterval(spawnIdleSpark, 900);
+}
+
+function openChestModal(afterAction){
+  chestAfterAction = afterAction || null;
+  document.getElementById('chest-title-label').textContent = 'Bölüm Ödülü';
+  document.getElementById('chest-overlay').classList.add('active');
+  resetChestStage();
+}
+
+function startChestOpenSequence(){
+  if(chestBusy) return;
+  chestBusy = true;
+  if(chestIdleTimer){ clearInterval(chestIdleTimer); chestIdleTimer = null; }
+  const stage = document.getElementById('chest-stage');
+  const box = document.getElementById('chest-box');
+  const lid = document.getElementById('chest-lid');
+  const lock = document.getElementById('chest-lock');
+  document.getElementById('chest-tap-hint').style.display = 'none';
+  document.getElementById('chest-sub').textContent = '';
+  box.classList.add('shaking');
+  playChestOpenSound();
+  if(navigator.vibrate) navigator.vibrate([30,50,30,50,70]);
+  let n = 1;
+  const sparkTimer = setInterval(()=>{
+    spawnChestSparkles(n);
+    n++;
+    if(n>4) clearInterval(sparkTimer);
+  }, 220);
+  setTimeout(()=>{ stage.classList.add('leaking'); }, 950);
+  setTimeout(()=>{
+    lock.classList.add('bursting');
+    spawnChestSparkles(6);
+    playChestBurstSound();
+    if(navigator.vibrate) navigator.vibrate(90);
+  }, 1550);
+  setTimeout(()=>{ lid.classList.add('opening'); }, 1950);
+  setTimeout(()=>{
+    spawnChestSparkles(8);
+    box.style.display = 'none';
+    stage.classList.remove('leaking');
+  }, 2550);
+  setTimeout(()=>{ showChestCards(); }, 2800);
+}
+
+function showChestCards(){
+  document.getElementById('chest-stage').style.display = 'none';
+  const wrap = document.getElementById('chest-cards');
+  wrap.style.display = 'flex';
+  document.getElementById('chest-sub').textContent = '👆 Almak için ödüllere dokun';
+  const cards = buildChestRewards();
+  wrap.innerHTML = cards.map(c=>{
+    const rarityClass = c.def ? 'rarity-'+c.def.rarity : '';
+    const iconHTML = c.icon === 'coin' ? '<span class="coin-dot lg"></span>' : c.icon;
+    return `<div class="chest-card uncollected">
+      <div class="cc-face ${rarityClass}">
+        <div class="cc-check">✓</div>
+        <div class="cc-icon">${iconHTML}</div>
+        <div class="cc-title">${c.title}</div>
+        <div class="cc-sub">${c.sub}</div>
+      </div>
+      <div class="cc-take-badge">AL</div>
+    </div>`;
+  }).join('');
+  const cardEls = Array.from(wrap.querySelectorAll('.chest-card'));
+  let collected = 0;
+  cardEls.forEach((el, i)=>{
+    el.addEventListener('click', ()=>{
+      if(el.classList.contains('collected')) return;
+      el.classList.remove('uncollected');
+      el.classList.add('collected');
+      applyChestCard(cards[i]);
+      collected++;
+      if(collected === cardEls.length){
+        document.getElementById('chest-sub').textContent = '';
+        setTimeout(()=>{
+          const btn = document.getElementById('chest-continue');
+          btn.textContent = pendingBonusChest ? '🎁 Sandığı Tekrar Aç!' : 'Devam Et';
+          btn.style.display = 'block';
+        }, 400);
+      }
+    });
+  });
+}
+
+document.getElementById('chest-box').addEventListener('click', startChestOpenSequence);
+document.getElementById('chest-tap-hint').addEventListener('click', startChestOpenSequence);
+document.getElementById('achv-continue').addEventListener('click', renderNextAchv);
+document.getElementById('chest-continue').addEventListener('click', ()=>{
+  if(pendingBonusChest){
+    pendingBonusChest = false;
+    resetChestStage();
+  } else {
+    document.getElementById('chest-overlay').classList.remove('active');
+    if(chestIdleTimer){ clearInterval(chestIdleTimer); chestIdleTimer = null; }
+    const action = chestAfterAction;
+    chestAfterAction = null;
+    if(action) action(); else renderHome();
+  }
+});
+
+function updateDailyBadges(){
+  const claimed = isDailyClaimed();
+  document.querySelectorAll('.hud-badge, .dock-badge').forEach(b=>{
+    b.style.display = claimed ? 'none' : 'block';
+  });
+  const giftBox = document.getElementById('hud-gift-badge');
+  if(giftBox) giftBox.classList.toggle('gift-ready', !claimed);
+}
+document.getElementById('hud-gift-badge').addEventListener('click', claimDaily);
+updateDailyBadges();
+
+const DAILY_COIN_REWARD = 10;
+function claimDaily(){
+  if(isDailyClaimed()){
+    showSimpleToast('Yarın tekrar gel', 'GÜNLÜK ÖDÜL', '🎁');
+    return;
+  }
+  try{ localStorage.setItem(DAILY_KEY, todayStr()); }catch(e){}
+  progress.coins = (progress.coins||0) + DAILY_COIN_REWARD;
+  saveProgress();
+  animateCoinCount(progress.coins);
+  updateDailyBadges();
+  showSimpleToast('+'+DAILY_COIN_REWARD+' 🪙 cebine düştü!', 'GÜNLÜK ÖDÜL ALINDI', '🎁');
+}
+
+/* ---- store ---- */
+document.getElementById('hud-avatar-btn').addEventListener('click', ()=>{
+  renderStore();
+  showScreen('screen-store');
+});
+document.getElementById('hud-coin-badge').addEventListener('click', ()=>{
+  renderStore();
+  showScreen('screen-store');
+});
+document.getElementById('hud-star-badge').addEventListener('click', ()=>{
+  renderStore();
+  showScreen('screen-store');
+});
+document.getElementById('btn-store').addEventListener('click', ()=>{
+  renderStore();
+  showScreen('screen-store');
+});
+document.getElementById('back-from-store').addEventListener('click', ()=>{
+  showScreen('screen-home');
+});
+document.getElementById('btn-achievements').addEventListener('click', ()=>{
+  renderAchievements();
+  showScreen('screen-achievements');
+});
+document.getElementById('back-from-achievements').addEventListener('click', ()=>{
+  renderHome();
+  showScreen('screen-home');
+});
+document.getElementById('btn-settings').addEventListener('click', ()=>{
+  showScreen('screen-settings');
+});
+document.getElementById('back-from-settings').addEventListener('click', ()=>{
+  renderHome();
+  showScreen('screen-home');
+});
+document.getElementById('btn-reset-game').addEventListener('click', ()=>{
+  openModal('modal-reset-confirm');
+});
+document.getElementById('btn-reset-confirm-yes').addEventListener('click', ()=>{
+  if(game) clearInterval(game.timerInterval);
+  cancelTutorialUI();
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  progress = { levels:{}, achievements:{}, coins:0, luckyStars:0, hintItems:0, ownedIcons:['crystal'], equippedIcon:'crystal' };
+  _lastCoinDisplayed = null;
+  closeModal('modal-reset-confirm');
+  renderHome();
+  showScreen('screen-home');
+});
+document.getElementById('back-from-levels').addEventListener('click', ()=>{
+  renderHome();
+  showScreen('screen-home');
+});
+document.getElementById('back-from-game').addEventListener('click', ()=>{
+  if(game) clearInterval(game.timerInterval);
+  cancelTutorialUI();
+  sessionStreak = 0;
+  renderHome();
+  showScreen('screen-home');
+});
+document.getElementById('win-next').addEventListener('click', ()=>{
+  closeModal('modal-win');
+  const nextIdx = game.idx+1;
+  const proceed = ()=>startLevel(nextIdx);
+  if(pendingChestAchievements.length){
+    const ids = pendingChestAchievements.slice();
+    pendingChestAchievements = [];
+    showAchievementModal(ids, ()=>openChestModal(proceed));
+  } else {
+    proceed();
+  }
+});
+document.getElementById('win-share').addEventListener('click', ()=>{
+  if(!lastWinInfo) return;
+  const starsText = '⭐'.repeat(lastWinInfo.stars) + '☆'.repeat(3-lastWinInfo.stars);
+  const timeText = fmtTime(lastWinInfo.time);
+  let msg = `ICONS bulmaca oyununda Bölüm ${lastWinInfo.level}'i ${timeText} sürede ve ${starsText} ile tamamladım! 🧩✨ Sen de dene, beni geçebilir misin?`;
+  msg += '\n' + location.href;
+  if(navigator.share){
+    navigator.share({ text: msg }).catch(()=>{});
+  } else {
+    window.open('https://wa.me/?text='+encodeURIComponent(msg), '_blank');
+  }
+});
+document.getElementById('win-replay').addEventListener('click', ()=>{
+  closeModal('modal-win');
+  sessionStreak = 0;
+  const idx = game.idx;
+  const proceed = ()=>startLevel(idx);
+  if(pendingChestAchievements.length){
+    const ids = pendingChestAchievements.slice();
+    pendingChestAchievements = [];
+    showAchievementModal(ids, ()=>openChestModal(proceed));
+  } else {
+    proceed();
+  }
+});
+document.getElementById('win-menu').addEventListener('click', ()=>{
+  closeModal('modal-win');
+  sessionStreak = 0;
+  const proceed = ()=>{ renderHome(); showScreen('screen-home'); };
+  if(pendingChestAchievements.length){
+    const ids = pendingChestAchievements.slice();
+    pendingChestAchievements = [];
+    showAchievementModal(ids, ()=>openChestModal(proceed));
+  } else {
+    proceed();
+  }
+});
+
+/* ================= INIT ================= */
+renderHome();
+showScreen('screen-home');
+</script>
+</body>
+</html>
